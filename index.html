@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academia Verde &amp; Ouro — Apprendre HTML &amp; CSS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,600&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde-1:#03562b;
+    --verde-2:#0a7a3c;
+    --verde-3:#14b866;
+    --vermelho-1:#8f0f17;
+    --vermelho-2:#d4202c;
+    --vermelho-3:#ff6b57;
+    --ouro:#f2c14e;
+    --ouro-2:#ffe08a;
+    --creme:#fbf4e4;
+    --tinta:#0f2016;
+    --tinta-suave:#3a4a3f;
+    --linha:#e8dcbd;
+    --radius:16px;
+    --sombra: 0 14px 40px rgba(4,40,20,.16);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Manrope', sans-serif;
+    color:var(--tinta);
+    background:var(--creme);
+    overflow-x:hidden;
+    position:relative;
+  }
+  h1,h2,h3,.brand,.lesson-num,.hero-title{ font-family:'Fraunces', serif; }
+  ::selection{ background:var(--ouro); color:var(--tinta); }
+
+  /* ================= AZULEJO SIGNATURE PATTERN ================= */
+  .azulejo-bg{
+    position:fixed; inset:0; z-index:-3;
+    background-image:
+      radial-gradient(circle at 50% 50%, transparent 34%, rgba(10,122,60,.10) 35% 40%, transparent 41%),
+      radial-gradient(circle at 0% 0%, transparent 34%, rgba(212,32,44,.09) 35% 40%, transparent 41%),
+      radial-gradient(circle at 100% 100%, transparent 34%, rgba(242,193,78,.14) 35% 40%, transparent 41%),
+      radial-gradient(circle at 100% 0%, transparent 34%, rgba(10,122,60,.08) 35% 40%, transparent 41%),
+      radial-gradient(circle at 0% 100%, transparent 34%, rgba(212,32,44,.08) 35% 40%, transparent 41%);
+    background-size:120px 120px;
+    background-position:0 0;
+    animation: azulejoShift 40s linear infinite;
+    opacity:.9;
+  }
+  @keyframes azulejoShift{
+    0%{ background-position:0 0; }
+    100%{ background-position:480px 240px; }
+  }
+  .grain-veil{
+    position:fixed; inset:0; z-index:-2;
+    background:linear-gradient(180deg, rgba(251,244,228,.2), rgba(251,244,228,.85) 60%, var(--creme) 100%);
+  }
+  .orb{
+    position:fixed; border-radius:50%; filter:blur(6px); z-index:-1; opacity:.4;
+    animation: floaty 14s ease-in-out infinite;
+    mix-blend-mode:multiply;
+  }
+  @keyframes floaty{
+    0%,100%{ transform:translateY(0) translateX(0) rotate(0deg) scale(1); }
+    50%{ transform:translateY(-46px) translateX(26px) rotate(180deg) scale(1.08); }
+  }
+
+  /* ================= HEADER ================= */
+  header{
+    position:relative; padding: 60px 8vw 120px; color:#fff; overflow:hidden;
+    background: linear-gradient(120deg, var(--verde-1) 0%, var(--verde-2) 40%, var(--vermelho-2) 44%, var(--vermelho-1) 100%);
+    background-size:220% 220%;
+    animation: sweep 14s ease-in-out infinite alternate;
+  }
+  @keyframes sweep{ 0%{background-position:0% 30%;} 100%{background-position:100% 70%;} }
+
+  .wave-divider{ position:absolute; left:0; right:0; bottom:-2px; line-height:0; }
+  .wave-divider svg{ width:100%; height:90px; display:block; }
+  .wave-divider path{ animation: waveMove 9s ease-in-out infinite; }
+  @keyframes waveMove{
+    0%,100%{ d: path("M0,40 C300,90 900,0 1200,50 L1200,120 L0,120 Z"); }
+    50%{ d: path("M0,60 C300,10 900,90 1200,20 L1200,120 L0,120 Z"); }
+  }
+
+  .sparkle{ position:absolute; border-radius:50%; background:var(--ouro-2); opacity:.8; filter:blur(.3px);
+    animation: twinkle 3.2s ease-in-out infinite; }
+  @keyframes twinkle{ 0%,100%{ opacity:.15; transform:scale(.6);} 50%{ opacity:1; transform:scale(1.2);} }
+
+  .topbar{ display:flex; align-items:center; justify-content:space-between; gap:20px; position:relative; z-index:3; flex-wrap:wrap; }
+  .brand{ display:flex; align-items:center; gap:16px; font-size:26px; font-weight:700; letter-spacing:.3px; }
+
+  .esfera{ position:relative; width:60px; height:60px; flex-shrink:0; }
+  .esfera svg{ width:100%; height:100%; overflow:visible; }
+  .ring-outer{ transform-origin:50% 50%; animation: spin 9s linear infinite; }
+  .ring-inner{ transform-origin:50% 50%; animation: spin 6s linear infinite reverse; }
+  @keyframes spin{ from{ transform:rotate(0deg);} to{ transform:rotate(360deg);} }
+  .esfera-core{ animation: corePulse 2.4s ease-in-out infinite; transform-origin:50% 50%; }
+  @keyframes corePulse{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.15);} }
+
+  .stat-pill{
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.35); backdrop-filter: blur(8px);
+    padding:9px 18px; border-radius:999px; font-size:13px; font-weight:700;
+    display:flex; align-items:center; gap:9px; transition:transform .3s;
+  }
+  .stat-pill:hover{ transform:translateY(-2px) scale(1.03); }
+  .dot-gold{ width:9px; height:9px; border-radius:50%; background:var(--ouro); box-shadow:0 0 12px var(--ouro); animation:blink 1.6s ease-in-out infinite; }
+  @keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:.3;} }
+
+  .hero{ position:relative; z-index:3; margin-top:56px; max-width:780px; }
+  .eyebrow{
+    display:inline-block; text-transform:uppercase; letter-spacing:3px; font-size:12px; font-weight:800;
+    color:var(--ouro-2); border:1px solid rgba(255,224,138,.5); padding:7px 16px; border-radius:999px;
+    animation: fadeUp .8s ease both; background:rgba(255,255,255,.06);
+  }
+  .hero-title{ font-size:clamp(34px,5.4vw,60px); line-height:1.03; margin:20px 0 16px; font-weight:900; }
+  .hero-title .word{ display:inline-block; opacity:0; transform:translateY(26px) rotate(2deg);
+    animation: wordIn .7s cubic-bezier(.2,.9,.3,1) forwards; }
+  @keyframes wordIn{ to{ opacity:1; transform:translateY(0) rotate(0);} }
+  .hero-title .accent{
+    background:linear-gradient(90deg, var(--ouro-2), var(--ouro), #fff6d8, var(--ouro-2));
+    background-size:300% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation: goldFlow 5s ease-in-out infinite;
+  }
+  @keyframes goldFlow{ 0%,100%{ background-position:0% 50%;} 50%{ background-position:100% 50%;} }
+
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);} }
+
+  .quick-facts{ display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+  .fact-pill{
+    display:inline-flex; align-items:center; gap:7px; padding:8px 15px; border-radius:999px;
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.28); backdrop-filter:blur(6px);
+    font-size:13px; font-weight:700; color:#fff; opacity:0;
+    animation: factIn .6s cubic-bezier(.2,.8,.2,1) both, factFloat 4s ease-in-out infinite;
+  }
+  .fact-pill:nth-child(1){ animation-delay:.5s, 1.1s; }
+  .fact-pill:nth-child(2){ animation-delay:.58s, 1.3s; }
+  .fact-pill:nth-child(3){ animation-delay:.66s, 1.5s; }
+  .fact-pill:nth-child(4){ animation-delay:.74s, 1.7s; }
+  .fact-ico{ font-size:15px; }
+  @keyframes factIn{ from{ opacity:0; transform:translateY(14px) scale(.9);} to{ opacity:1; transform:translateY(0) scale(1);} }
+  @keyframes factFloat{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-4px);} }
+
+  .progress-wrap{ margin-top:30px; max-width:440px; animation: fadeUp .9s .8s ease both; }
+  .progress-label{ display:flex; justify-content:space-between; font-size:12px; font-weight:700; color:var(--ouro-2); margin-bottom:7px;}
+  .progress-track{ height:11px; border-radius:999px; background:rgba(255,255,255,.2); overflow:hidden; position:relative; box-shadow:inset 0 1px 4px rgba(0,0,0,.25);}
+  .progress-fill{
+    height:100%; width:0%; border-radius:999px; position:relative;
+    background:linear-gradient(90deg, var(--ouro), #fff6d8, var(--ouro));
+    background-size:200% 100%;
+    animation: goldFlow 3s ease-in-out infinite;
+    transition: width .8s cubic-bezier(.3,1,.4,1);
+    box-shadow:0 0 16px rgba(242,193,78,.8);
+  }
+
+  /* ================= LAYOUT ================= */
+  .layout{
+    display:grid; grid-template-columns: 350px 1fr; gap:28px;
+    max-width:1260px; margin:-64px auto 60px; padding:0 8vw; position:relative; z-index:4;
+  }
+
+  /* ---- Mobile drawer + floating toggle ---- */
+  .menu-fab{
+    display:none; position:fixed; left:18px; bottom:22px; z-index:60;
+    width:58px; height:58px; border-radius:50%; border:none; cursor:pointer;
+    background:linear-gradient(120deg, var(--verde-2), var(--vermelho-2));
+    box-shadow:0 10px 26px rgba(0,0,0,.35);
+    align-items:center; justify-content:center; flex-direction:column; gap:5px;
+    animation: fabPop .6s .3s cubic-bezier(.3,1.4,.4,1) both;
+  }
+  @keyframes fabPop{ from{ transform:scale(0) rotate(-40deg); opacity:0;} to{ transform:scale(1) rotate(0); opacity:1;} }
+  .menu-fab span{ width:22px; height:2.5px; background:#fff; border-radius:2px; transition:.3s cubic-bezier(.3,1,.4,1); }
+  .menu-fab.open span:nth-child(1){ transform:translateY(7.5px) rotate(45deg); }
+  .menu-fab.open span:nth-child(2){ opacity:0; }
+  .menu-fab.open span:nth-child(3){ transform:translateY(-7.5px) rotate(-45deg); }
+  .menu-fab .badge-count{
+    position:absolute; top:-4px; right:-4px; background:var(--ouro); color:var(--tinta);
+    font-size:10px; font-weight:800; width:20px; height:20px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,.3);
+  }
+  .drawer-overlay{
+    display:none; position:fixed; inset:0; background:rgba(10,20,14,.5); backdrop-filter:blur(2px);
+    z-index:45; opacity:0; pointer-events:none; transition:opacity .3s ease;
+  }
+  .drawer-overlay.show{ opacity:1; pointer-events:auto; }
+
+  @media (max-width:900px){
+    .layout{ grid-template-columns:1fr; margin-top:-40px; padding:0 5vw; gap:18px; }
+    .menu-fab{ display:flex; }
+    .drawer-overlay{ display:block; }
+    .sidebar{
+      position:fixed; top:0; left:0; height:100dvh; width:84%; max-width:340px;
+      z-index:50; border-radius:0; max-height:none;
+      transform:translateX(-108%); transition:transform .38s cubic-bezier(.3,1,.4,1);
+      box-shadow:20px 0 50px rgba(0,0,0,.35);
+    }
+    .sidebar.open{ transform:translateX(0); }
+  }
+  @media (max-width:520px){
+    header{ padding:34px 6vw 96px; }
+    .content{ padding:26px 22px !important; padding-bottom:100px !important; }
+    .nav-buttons{ display:none; }
+    .esfera{ width:48px; height:48px; }
+    .brand{ font-size:20px; gap:10px; }
+  }
+
+  /* ---- Copy code button ---- */
+  .code-head{ position:relative; }
+  .copy-btn{
+    margin-left:auto; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2);
+    color:#cfe8d6; font-size:11px; font-weight:700; padding:5px 11px; border-radius:999px;
+    cursor:pointer; display:flex; align-items:center; gap:5px; transition:.2s; font-family:inherit;
+  }
+  .copy-btn:hover{ background:rgba(255,255,255,.18); transform:translateY(-1px); }
+  .copy-btn.copied{ background:var(--ouro); color:var(--tinta); border-color:var(--ouro); }
+
+  /* ---- Toast ---- */
+  .toast{
+    position:fixed; left:50%; bottom:30px; transform:translateX(-50%) translateY(20px);
+    background:var(--tinta); color:#fff; padding:12px 20px; border-radius:999px; font-size:13.5px; font-weight:700;
+    box-shadow:0 12px 30px rgba(0,0,0,.35); z-index:200; opacity:0; pointer-events:none;
+    transition:.35s cubic-bezier(.3,1,.4,1); display:flex; align-items:center; gap:8px;
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+  .toast .tdot{ width:8px; height:8px; border-radius:50%; background:var(--ouro-2); }
+
+  /* ---- Mobile bottom action bar ---- */
+  .mobile-bar{
+    display:none; position:fixed; left:0; right:0; bottom:0; z-index:55;
+    background:#fffdf8; border-top:1px solid var(--linha);
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    box-shadow:0 -10px 30px rgba(0,0,0,.12);
+    gap:8px;
+    animation: fadeUp .5s ease both;
+  }
+  .mobile-bar .btn{ flex:1; padding:13px 8px; font-size:13px; justify-content:center; }
+  .mobile-bar .btn-done{ flex:0 0 56px; font-size:18px; padding:13px 0; }
+  @media (max-width:520px){ .mobile-bar{ display:flex; } .menu-fab{ bottom:96px; } }
+
+  /* ---- Sticky compact header on scroll ---- */
+  .mini-header{
+    position:fixed; top:0; left:0; right:0; z-index:56;
+    background:rgba(251,244,228,.92); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--linha);
+    display:flex; align-items:center; gap:12px; padding:10px 16px;
+    transform:translateY(-110%); transition:transform .35s cubic-bezier(.3,1,.4,1);
+  }
+  .mini-header.show{ transform:translateY(0); }
+  .mini-header .mh-title{ font-size:13.5px; font-weight:800; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mini-header .mh-track{ width:70px; height:6px; border-radius:999px; background:var(--linha); overflow:hidden; flex-shrink:0; }
+  .mini-header .mh-fill{ height:100%; background:linear-gradient(90deg,var(--verde-2),var(--vermelho-2)); transition:width .4s; }
+
+  /* ---- Desktop-only cursor glow ---- */
+  .cursor-glow{
+    position:fixed; width:340px; height:340px; border-radius:50%; pointer-events:none; z-index:1;
+    background:radial-gradient(circle, rgba(242,193,78,.14), transparent 70%);
+    transform:translate(-50%,-50%); transition:opacity .3s; opacity:0; display:none;
+  }
+  @media (hover:hover) and (pointer:fine){ .cursor-glow{ display:block; } }
+
+  /* ---- Keyboard hints (desktop only) ---- */
+  .kbd-hints{
+    display:none; gap:14px; margin-top:16px; font-size:12px; color:var(--tinta-suave); flex-wrap:wrap;
+  }
+  .kbd-hints kbd{
+    background:#fff; border:1px solid var(--linha); border-bottom-width:2px; border-radius:6px;
+    padding:2px 7px; font-family:'JetBrains Mono',monospace; font-size:11px; margin-right:4px; color:var(--tinta);
+  }
+  @media (hover:hover) and (pointer:fine){ .kbd-hints{ display:flex; } }
+
+  /* ---- Lesson meta badges ---- */
+  .meta-badges{ display:flex; gap:8px; margin:10px 0 4px; flex-wrap:wrap; }
+  .meta-badge{
+    font-size:11.5px; font-weight:800; padding:5px 12px; border-radius:999px;
+    display:inline-flex; align-items:center; gap:5px;
+  }
+  .meta-badge.level{ background:rgba(10,122,60,.12); color:var(--verde-1); }
+  .meta-badge.level.moyen{ background:rgba(212,32,44,.12); color:var(--vermelho-1); }
+  .meta-badge.time{ background:rgba(242,193,78,.22); color:#7a5a08; }
+
+  /* ---- Tip callout ---- */
+  .tip-box{
+    margin-top:20px; padding:14px 18px; border-radius:12px;
+    background:linear-gradient(100deg, rgba(242,193,78,.16), rgba(242,193,78,.06));
+    border:1px solid rgba(242,193,78,.4); display:flex; gap:12px; align-items:flex-start;
+    animation: fadeUp .5s .05s ease both; font-size:14px; line-height:1.55;
+  }
+  .tip-box .tip-icon{ font-size:20px; flex-shrink:0; animation: twinkle 2.6s ease-in-out infinite; }
+  .tip-box b{ color:#7a5a08; }
+
+  /* ---- Quiz widget ---- */
+  .quiz-box{
+    margin-top:20px; padding:20px; border-radius:14px; background:#fff;
+    border:1.5px solid var(--linha); animation: popIn .5s .1s cubic-bezier(.2,.8,.2,1) both;
+    transition: border-color .3s;
+  }
+  .quiz-box.shake{ animation: boxShake .5s ease; }
+  @keyframes boxShake{
+    0%,100%{ transform:translateX(0); }
+    20%{ transform:translateX(-8px); }
+    40%{ transform:translateX(7px); }
+    60%{ transform:translateX(-5px); }
+    80%{ transform:translateX(4px); }
+  }
+  .quiz-lock-note{
+    display:none; align-items:center; gap:8px; margin-bottom:12px; padding:9px 14px;
+    background:rgba(212,32,44,.09); border:1px solid rgba(212,32,44,.3); border-radius:10px;
+    font-size:12.5px; font-weight:800; color:var(--vermelho-1);
+    animation: fadeUp .4s ease both;
+  }
+  .quiz-head{ font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1.2px; color:var(--vermelho-2); margin-bottom:8px; display:flex; align-items:center; gap:6px;}
+  .quiz-q{ font-weight:800; font-size:15.5px; margin-bottom:14px; }
+  .quiz-options{ display:flex; flex-direction:column; gap:9px; }
+  .quiz-opt{
+    text-align:left; padding:12px 14px; border-radius:10px; border:1.5px solid var(--linha);
+    background:var(--creme); font-family:inherit; font-size:14px; font-weight:600; cursor:pointer;
+    transition:.2s; color:var(--tinta);
+  }
+  .quiz-opt:hover:not(:disabled){ border-color:var(--verde-2); transform:translateX(3px); }
+  .quiz-opt:disabled{ cursor:default; }
+  .quiz-opt.correct{ background:rgba(10,122,60,.15); border-color:var(--verde-2); color:var(--verde-1); animation:correctPulse .4s ease; }
+  .quiz-opt.wrong{ background:rgba(212,32,44,.12); border-color:var(--vermelho-2); color:var(--vermelho-1); animation:shake .4s ease; }
+  @keyframes correctPulse{ 0%{transform:scale(1);} 50%{transform:scale(1.03);} 100%{transform:scale(1);} }
+  @keyframes shake{ 0%,100%{transform:translateX(0);} 25%{transform:translateX(-6px);} 75%{transform:translateX(6px);} }
+  .quiz-explain{
+    margin-top:12px; padding:12px 14px; border-radius:10px; font-size:13.5px; line-height:1.5;
+    background:var(--creme); border-left:3px solid var(--ouro); opacity:0; max-height:0; overflow:hidden;
+    transition:.35s ease;
+  }
+  .quiz-explain.show{ opacity:1; max-height:200px; margin-top:12px; padding:12px 14px; }
+
+  /* ---- Glossary button + modal ---- */
+  .glossary-btn{
+    width:100%; margin-top:10px; padding:10px; border-radius:10px; border:1.5px dashed var(--linha);
+    background:var(--creme); font-family:inherit; font-weight:800; font-size:12.5px; cursor:pointer;
+    color:var(--tinta-suave); transition:.2s;
+  }
+  .glossary-btn:hover{ border-color:var(--ouro); color:var(--tinta); background:rgba(242,193,78,.12); }
+
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(10,20,14,.55); backdrop-filter:blur(3px);
+    z-index:90; display:flex; align-items:center; justify-content:center; padding:20px;
+    opacity:0; pointer-events:none; transition:opacity .3s ease;
+  }
+  .modal-overlay.show{ opacity:1; pointer-events:auto; }
+  .modal-box{
+    background:#fffdf8; border-radius:18px; max-width:560px; width:100%; max-height:80vh;
+    display:flex; flex-direction:column; box-shadow:0 30px 70px rgba(0,0,0,.4);
+    transform:translateY(30px) scale(.97); transition:transform .35s cubic-bezier(.3,1,.4,1);
+  }
+  .modal-overlay.show .modal-box{ transform:translateY(0) scale(1); }
+  .modal-head{
+    padding:20px 24px; display:flex; align-items:center; justify-content:space-between;
+    border-bottom:1px solid var(--linha);
+  }
+  .modal-head h3{ margin:0; font-size:20px; }
+  .modal-close{ background:none; border:none; font-size:22px; cursor:pointer; color:var(--tinta-suave); line-height:1; }
+  .modal-body{ padding:10px 24px 24px; overflow-y:auto; }
+  .glossary-item{
+    display:flex; gap:14px; padding:12px 0; border-bottom:1px dashed var(--linha);
+    animation: fadeUp .4s ease both;
+  }
+  .glossary-letter{
+    width:34px; height:34px; border-radius:50%; background:linear-gradient(120deg,var(--verde-2),var(--vermelho-2));
+    color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:14px;
+  }
+  .glossary-term{ font-weight:800; font-size:14.5px; margin-bottom:2px; }
+  .glossary-def{ font-size:13.5px; color:var(--tinta-suave); line-height:1.5; }
+
+  /* ---- FAQ ---- */
+  .faq-section{
+    max-width:1260px; margin:0 auto 60px; padding:0 8vw; position:relative; z-index:4;
+  }
+  .faq-section h2{ font-size:26px; margin-bottom:16px; position:relative; display:inline-block; }
+  .faq-section h2::after{
+    content:""; position:absolute; left:0; bottom:-6px; height:4px; width:56px; border-radius:4px;
+    background:linear-gradient(90deg, var(--verde-2), var(--ouro), var(--vermelho-2));
+    background-size:200% 100%; animation: goldFlow 4s linear infinite;
+  }
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .reveal.visible{ opacity:1; transform:translateY(0); }
+  .faq-item{
+    background:#fff; border:1px solid var(--linha); border-radius:12px; margin-bottom:10px; overflow:hidden;
+  }
+  .faq-q{
+    width:100%; text-align:left; padding:16px 20px; background:none; border:none; cursor:pointer;
+    font-family:inherit; font-weight:800; font-size:14.5px; display:flex; justify-content:space-between; align-items:center;
+    color:var(--tinta);
+  }
+  .faq-q .chev{ transition:transform .3s; color:var(--verde-2); font-size:18px; }
+  .faq-item.open .faq-q .chev{ transform:rotate(180deg); }
+  .faq-a{ max-height:0; overflow:hidden; transition:max-height .35s ease; }
+  .faq-a p{ padding:0 20px 18px; margin:0; font-size:14px; line-height:1.6; color:var(--tinta-suave); }
+  .faq-item.open .faq-a{ max-height:200px; }
+
+  .panel{
+    background:#fffdf8; border-radius:var(--radius); box-shadow:var(--sombra);
+    border:1px solid var(--linha); position:relative; overflow:hidden;
+  }
+  .panel::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:4px;
+    background:linear-gradient(90deg, var(--verde-2), var(--ouro), var(--vermelho-2));
+    background-size:200% 100%; animation: goldFlow 6s linear infinite;
+  }
+
+  .sidebar{ padding:22px; height:fit-content; position:sticky; top:16px; max-height:88vh; display:flex; flex-direction:column; }
+  .search{
+    width:100%; padding:13px 16px; border-radius:11px; border:1.5px solid var(--linha);
+    font-family:inherit; font-size:14px; margin-bottom:15px; outline:none; transition:.25s; background:#fff;
+  }
+  .search:focus{ border-color:var(--verde-2); box-shadow:0 0 0 4px rgba(10,122,60,.14); }
+
+  .tabs{ display:flex; gap:8px; margin-bottom:15px; }
+  .tab-btn{
+    flex:1; border:none; padding:10px 0; border-radius:999px; font-weight:800; font-size:13px;
+    cursor:pointer; background:var(--creme); color:var(--tinta-suave); transition:.25s; position:relative;
+  }
+  .tab-btn:hover{ transform:translateY(-1px); }
+  .tab-btn.active.html{ background:var(--verde-2); color:#fff; box-shadow:0 6px 14px rgba(10,122,60,.35);}
+  .tab-btn.active.css{ background:var(--vermelho-2); color:#fff; box-shadow:0 6px 14px rgba(212,32,44,.35);}
+  .tab-btn.active.all{ background:var(--ouro); color:var(--tinta); box-shadow:0 6px 14px rgba(242,193,78,.5);}
+
+  .course-list{ overflow-y:auto; display:flex; flex-direction:column; gap:6px; padding-right:4px; }
+  .course-list::-webkit-scrollbar{ width:6px; }
+  .course-list::-webkit-scrollbar-thumb{ background:var(--linha); border-radius:6px; }
+
+  .course-item{
+    display:flex; align-items:center; gap:10px; padding:11px 12px; border-radius:11px; cursor:pointer;
+    font-size:13.5px; font-weight:600; border:1.5px solid transparent; color:var(--tinta-suave);
+    transition:.18s; opacity:0; transform:translateX(-10px);
+    animation: slideIn .4s ease forwards;
+  }
+  @keyframes slideIn{ to{ opacity:1; transform:translateX(0);} }
+  .course-item:hover{ background:var(--creme); transform:translateX(4px); }
+  .course-item.active{
+    background:linear-gradient(90deg, rgba(10,122,60,.1), rgba(212,32,44,.1));
+    border-color:var(--linha); color:var(--tinta); font-weight:800;
+    box-shadow:0 4px 12px rgba(0,0,0,.06);
+  }
+  .course-item .badge{
+    width:23px; height:23px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+    font-size:10px; font-weight:800; color:#fff; transition:.3s;
+  }
+  .badge.html{ background:var(--verde-2); }
+  .badge.css{ background:var(--vermelho-2); }
+  .badge.intro{ background:var(--ouro); color:var(--tinta); }
+  .course-item.done .badge{ background:var(--ouro); color:var(--tinta); transform:rotate(360deg); }
+  .course-item .tick{ margin-left:auto; opacity:0; transform:scale(.4) rotate(-30deg); transition:.3s; color:var(--verde-2); font-weight:900;}
+  .course-item.done .tick{ opacity:1; transform:scale(1) rotate(0); }
+
+  /* ================= MAIN CONTENT ================= */
+  .content{ padding:40px 44px; min-height:540px; }
+  .crumb{ font-size:12.5px; font-weight:800; letter-spacing:1.6px; text-transform:uppercase; display:inline-flex; align-items:center; gap:6px;}
+  .crumb::before{ content:""; width:7px; height:7px; border-radius:50%; animation: blink 1.6s ease-in-out infinite;}
+  .crumb.html{ color:var(--verde-2); } .crumb.html::before{ background:var(--verde-2); }
+  .crumb.css{ color:var(--vermelho-2); } .crumb.css::before{ background:var(--vermelho-2); }
+  .crumb.intro{ color:#7a5a08; } .crumb.intro::before{ background:var(--ouro); }
+
+  .lesson-num{ font-size:15px; font-weight:700; color:var(--linha); }
+  #lessonTitle{ font-size:clamp(25px,3.2vw,36px); margin:9px 0 16px; font-weight:800; position:relative; display:inline-block; }
+  #lessonTitle::after{
+    content:""; position:absolute; left:0; bottom:-6px; height:5px; width:64px; border-radius:4px;
+    background:linear-gradient(90deg, var(--verde-2), var(--ouro), var(--vermelho-2));
+    background-size:200% 100%; animation: goldFlow 4s linear infinite;
+  }
+  #lessonDesc{ font-size:16px; line-height:1.75; color:var(--tinta-suave); max-width:680px; margin-top:22px; }
+
+  .code-card{
+    margin-top:24px; border-radius:14px; overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,.22);
+    animation: popIn .55s cubic-bezier(.2,.8,.2,1) both;
+    transform-style:preserve-3d; transition:transform .25s ease, box-shadow .25s ease;
+    border:1px solid rgba(242,193,78,.25);
+  }
+  .code-card:hover{ box-shadow:0 26px 54px rgba(0,0,0,.3); }
+  @keyframes popIn{ from{ opacity:0; transform:translateY(16px) scale(.98);} to{opacity:1; transform:translateY(0) scale(1);} }
+  .code-head{
+    background:#152a1c; color:#cfe8d6; padding:11px 16px; font-size:12px; font-weight:700;
+    display:flex; align-items:center; gap:8px; letter-spacing:.5px; position:relative;
+  }
+  .code-head span.dot{ width:10px; height:10px; border-radius:50%; }
+  .code-head .r{background:var(--vermelho-3);} .code-head .y{background:var(--ouro);} .code-head .g{background:var(--verde-3);}
+  pre{
+    margin:0; padding:22px; background:linear-gradient(160deg,#0e1d13,#152a1c); color:#e9f6ec; overflow-x:auto;
+    font-family:'JetBrains Mono', monospace; font-size:13.5px; line-height:1.7;
+  }
+
+  .nav-buttons{ display:flex; gap:14px; margin-top:34px; flex-wrap:wrap; }
+  .btn{
+    border:none; padding:14px 24px; border-radius:11px; font-weight:800; font-size:14px; cursor:pointer;
+    display:flex; align-items:center; gap:8px; transition:.25s; font-family:inherit; position:relative; overflow:hidden;
+  }
+  .btn-prev{ background:var(--creme); color:var(--tinta); border:1.5px solid var(--linha); }
+  .btn-prev:hover{ transform:translateX(-4px); }
+  .btn-next{ background:linear-gradient(120deg, var(--verde-2), var(--vermelho-2)); background-size:200% 100%; color:#fff; }
+  .btn-next:hover{ transform:translateX(4px) scale(1.02); box-shadow:0 10px 24px rgba(212,32,44,.35); background-position:100% 0;}
+  .btn-done{ background:var(--ouro); color:var(--tinta); }
+  .btn-done:hover{ transform:scale(1.05) rotate(-1deg); box-shadow:0 10px 22px rgba(242,193,78,.5); }
+  .btn:disabled{ opacity:.35; cursor:not-allowed; transform:none !important; }
+  .btn:active{ transform:scale(.96) !important; }
+
+  footer{ text-align:center; padding:30px; font-size:13px; color:var(--tinta-suave); position:relative; z-index:2;}
+  footer b{ color:var(--verde-1); }
+
+  #main-fade{ animation: contentFade .45s ease both; }
+  @keyframes contentFade{ from{opacity:0; transform:translateY(10px) scale(.995);} to{opacity:1; transform:translateY(0) scale(1);} }
+
+  .confetti{ position:fixed; top:0; width:9px; height:14px; z-index:999; pointer-events:none; border-radius:2px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  /* ================= LOGIN / PROFILE SCREEN ================= */
+  .login-screen{
+    position:fixed; inset:0; z-index:500; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(120deg, var(--verde-1) 0%, var(--verde-2) 40%, var(--vermelho-2) 44%, var(--vermelho-1) 100%);
+    background-size:220% 220%; animation: sweep 10s ease-in-out infinite alternate;
+    padding:24px; transition:opacity .5s ease, visibility .5s; overflow:hidden;
+  }
+  .login-screen.hidden{ opacity:0; visibility:hidden; pointer-events:none; }
+
+  .login-orb{
+    position:absolute; border-radius:50%; filter:blur(18px); opacity:.5; pointer-events:none;
+    animation: floaty 9s ease-in-out infinite;
+  }
+
+  .login-card{
+    position:relative; z-index:2;
+    background:#fffdf8; border-radius:20px; padding:38px 34px; max-width:420px; width:100%;
+    box-shadow:0 30px 70px rgba(0,0,0,.4); text-align:center;
+    animation: popIn .6s cubic-bezier(.2,.8,.2,1) both, cardFloat 5s ease-in-out 1s infinite;
+  }
+  @keyframes cardFloat{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-9px);} }
+
+  .login-card > *{ opacity:0; animation: fadeUp .6s cubic-bezier(.2,.8,.2,1) both; }
+  .login-card .esfera{ margin:0 auto 16px; animation-delay:.15s; }
+  .login-card h2{ font-size:24px; margin:0 0 8px; animation-delay:.25s; }
+  .login-card p.sub{ font-size:14px; color:var(--tinta-suave); margin:0 0 22px; line-height:1.55; animation-delay:.35s; }
+  .login-card .login-input{ animation-delay:.45s; }
+  .login-card .login-btn{ animation-delay:.55s; }
+  .login-card .profile-chips{ animation-delay:.65s; }
+  .login-card .login-note{ animation-delay:.75s; }
+
+  .login-card h2 .accent{
+    background:linear-gradient(90deg, var(--ouro-2), var(--ouro), #fff6d8, var(--ouro-2));
+    background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation: goldFlow 5s ease-in-out infinite;
+  }
+  .login-sparkle{ position:absolute; border-radius:50%; background:var(--ouro-2); opacity:.8;
+    animation: twinkle 3s ease-in-out infinite; pointer-events:none; }
+  .login-sparkles{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:1; }
+
+  .login-input{
+    width:100%; padding:14px 16px; border-radius:12px; border:1.5px solid var(--linha);
+    font-family:inherit; font-size:15px; outline:none; transition:.25s; text-align:center; font-weight:700;
+    animation: fadeUp .6s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .login-input:focus{
+    border-color:var(--verde-2); box-shadow:0 0 0 4px rgba(10,122,60,.14);
+  }
+
+  .login-btn{
+    width:100%; margin-top:14px; padding:14px; border-radius:12px; border:none; cursor:pointer;
+    background:linear-gradient(115deg, var(--verde-2), var(--ouro) 50%, var(--vermelho-2));
+    background-size:240% 100%;
+    animation: fadeUp .6s cubic-bezier(.2,.8,.2,1) both, btnFlow 4s ease-in-out infinite;
+    color:#fff; font-weight:800; font-size:15px; font-family:inherit; transition:transform .25s, box-shadow .25s;
+    position:relative; overflow:hidden;
+  }
+  @keyframes btnFlow{ 0%,100%{ background-position:0% 50%;} 50%{ background-position:100% 50%;} }
+  .login-btn:hover{ transform:translateY(-2px) scale(1.015); box-shadow:0 12px 26px rgba(212,32,44,.35); }
+  .login-btn:disabled{ opacity:.5; cursor:wait; }
+  .login-note{ margin-top:16px; font-size:11.5px; color:var(--tinta-suave); line-height:1.5; }
+  .profile-chips{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:16px; }
+  .profile-chip{
+    padding:8px 14px; border-radius:999px; border:1.5px solid var(--linha); background:var(--creme);
+    font-family:inherit; font-size:12.5px; font-weight:700; cursor:pointer; transition:.2s; color:var(--tinta);
+  }
+  .profile-chip:hover{ border-color:var(--ouro); background:rgba(242,193,78,.15); transform:translateY(-1px); }
+
+  .profile-pill{
+    position:fixed; top:18px; right:18px; z-index:57;
+    background:linear-gradient(120deg, var(--verde-2), var(--vermelho-2));
+    border:1px solid rgba(255,255,255,.35); box-shadow:0 8px 22px rgba(0,0,0,.28);
+    padding:8px 14px; border-radius:999px; font-size:12.5px; font-weight:700; color:#fff;
+    display:flex; align-items:center; gap:8px; cursor:pointer; transition:.25s;
+    animation: fabPop .6s .5s cubic-bezier(.3,1.4,.4,1) both;
+  }
+  .profile-pill:hover{ transform:translateY(-2px) scale(1.03); box-shadow:0 12px 28px rgba(0,0,0,.35); }
+  .profile-pill .avatar{
+    width:22px; height:22px; border-radius:50%; background:var(--ouro); color:var(--tinta);
+    display:flex; align-items:center; justify-content:center; font-weight:900; font-size:11px; flex-shrink:0;
+  }
+  @media (max-width:520px){
+    .profile-pill{ top:12px; right:12px; padding:7px 10px; }
+    .profile-pill #profileNameLabel, .profile-pill .sep{ display:none; }
+  }
+
+  /* ---- Profile stats modal ---- */
+  .stats-head{ display:flex; flex-direction:column; align-items:center; padding:8px 0 18px; }
+  .stats-avatar{
+    width:66px; height:66px; border-radius:50%; background:linear-gradient(120deg,var(--verde-2),var(--vermelho-2));
+    color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:900;
+    box-shadow:0 10px 24px rgba(0,0,0,.2); margin-bottom:10px; animation: fabPop .5s cubic-bezier(.3,1.4,.4,1) both;
+  }
+  .stats-name{ font-size:19px; font-weight:800; }
+  .stats-since{ font-size:12px; color:var(--tinta-suave); margin-top:2px; }
+
+  .donut-wrap{ display:flex; align-items:center; justify-content:center; gap:22px; padding:6px 0 20px; flex-wrap:wrap; }
+  .donut-wrap svg{ transform:rotate(-90deg); }
+  .donut-bg{ fill:none; stroke:var(--linha); stroke-width:10; }
+  .donut-fill{ fill:none; stroke-width:10; stroke-linecap:round; stroke:url(#donutGradient);
+    transition: stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1); }
+  .donut-center{ position:relative; }
+  .donut-pct{ font-size:22px; font-weight:900; }
+
+  .stats-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px; }
+  .stat-card{
+    background:var(--creme); border:1px solid var(--linha); border-radius:12px; padding:14px;
+    text-align:center; animation: fadeUp .5s ease both;
+  }
+  .stat-card .num{ font-size:22px; font-weight:900; color:var(--verde-1); }
+  .stat-card.rouge .num{ color:var(--vermelho-1); }
+  .stat-card .lbl{ font-size:11px; color:var(--tinta-suave); font-weight:700; margin-top:2px; text-transform:uppercase; letter-spacing:.5px; }
+
+  .switch-profile-btn{
+    width:100%; margin-top:20px; padding:13px; border-radius:12px; border:1.5px solid var(--linha);
+    background:#fff; font-family:inherit; font-weight:800; font-size:13.5px; cursor:pointer; color:var(--tinta-suave);
+    transition:.2s;
+  }
+  .switch-profile-btn:hover{ border-color:var(--vermelho-2); color:var(--vermelho-1); background:rgba(212,32,44,.05); }
+</style>
+</head>
+<body>
+
+<div class="login-screen" id="loginScreen">
+  <div class="login-orb" style="width:220px; height:220px; background:var(--ouro); top:8%; left:-60px; animation-duration:8s;"></div>
+  <div class="login-orb" style="width:180px; height:180px; background:#fff; bottom:6%; right:-40px; animation-duration:11s;"></div>
+  <div class="login-orb" style="width:120px; height:120px; background:var(--ouro-2); top:60%; left:70%; animation-duration:7s;"></div>
+  <div class="login-sparkles" id="loginSparkles"></div>
+  <div class="login-card">
+    <div class="esfera">
+      <svg viewBox="0 0 100 100">
+        <circle class="ring-outer" cx="50" cy="50" r="44" fill="none" stroke="var(--ouro)" stroke-width="2" stroke-dasharray="4 6" opacity=".85"/>
+        <circle class="ring-inner" cx="50" cy="50" r="34" fill="none" stroke="#0a7a3c" stroke-width="1.5" stroke-dasharray="2 5" opacity=".6"/>
+        <g class="esfera-core">
+          <circle cx="50" cy="50" r="19" fill="#123a22" stroke="var(--ouro)" stroke-width="2.5"/>
+          <text x="50" y="57" text-anchor="middle" font-family="Fraunces, serif" font-weight="900" font-size="15" fill="#fff">&lt;/&gt;</text>
+        </g>
+      </svg>
+    </div>
+    <h2>Bem-vindo ! <span class="accent">Bienvenue !</span></h2>
+    <p class="sub">Entre ton prénom pour créer ton profil et sauvegarder ta progression sur les <span id="loginLessonCount">66</span> leçons.</p>
+    <input class="login-input" id="loginInput" type="text" placeholder="Ton prénom" maxlength="24" autocomplete="off">
+    <button class="login-btn" id="loginBtn">Commencer / Continuer →</button>
+    <div class="profile-chips" id="profileChips"></div>
+    <p class="login-note">Pas de mot de passe : ta progression est simplement liée à ton prénom et sauvegardée sur cet appareil, pour toi.</p>
+  </div>
+</div>
+
+
+<div class="azulejo-bg"></div>
+<div class="grain-veil"></div>
+<div class="orb" style="width:260px;height:260px; background:var(--verde-3); top:6%; left:-70px; animation-duration:17s;"></div>
+<div class="orb" style="width:210px;height:210px; background:var(--vermelho-3); bottom:4%; right:-50px; animation-duration:20s;"></div>
+<div class="orb" style="width:110px;height:110px; background:var(--ouro); top:38%; right:12%; animation-duration:12s;"></div>
+
+<header id="siteHeader">
+  <div class="topbar">
+    <div class="brand">
+      <div class="esfera">
+        <svg viewBox="0 0 100 100">
+          <circle class="ring-outer" cx="50" cy="50" r="44" fill="none" stroke="var(--ouro)" stroke-width="2" stroke-dasharray="4 6" opacity=".85"/>
+          <circle class="ring-inner" cx="50" cy="50" r="34" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 5" opacity=".7"/>
+          <g class="esfera-core">
+            <circle cx="50" cy="50" r="19" fill="#123a22" stroke="var(--ouro)" stroke-width="2.5"/>
+            <text x="50" y="57" text-anchor="middle" font-family="Fraunces, serif" font-weight="900" font-size="15" fill="#fff">&lt;/&gt;</text>
+          </g>
+        </svg>
+      </div>
+      Academia Verde &amp; Ouro
+    </div>
+    <div class="stat-pill"><span class="dot-gold"></span> <span id="pillText">0 / 55 leçons terminées</span></div>
+    <div class="profile-pill" id="profilePill" style="display:none;">
+      <span class="avatar" id="profileAvatar">?</span><span id="profileNameLabel"></span><span class="sep"> · changer</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <span class="eyebrow">HTML &amp; CSS · Niveau débutant</span>
+    <h1 class="hero-title" id="heroTitle"></h1>
+
+    <div class="quick-facts" id="quickFacts">
+      <span class="fact-pill"><span class="fact-ico">🎯</span> <span id="factLessons">66</span> leçons</span>
+      <span class="fact-pill"><span class="fact-ico">🧠</span> Quiz interactifs</span>
+      <span class="fact-pill"><span class="fact-ico">🎨</span> 100% animé</span>
+      <span class="fact-pill"><span class="fact-ico">🆓</span> Gratuit</span>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Progression</span><span id="progressPct">0%</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </div>
+
+  <div class="wave-divider">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path fill="#fbf4e4" d="M0,40 C300,90 900,0 1200,50 L1200,120 L0,120 Z"></path>
+    </svg>
+  </div>
+</header>
+
+<button class="menu-fab" id="menuFab" aria-label="Ouvrir les leçons">
+  <span></span><span></span><span></span>
+  <span class="badge-count" id="fabCount">55</span>
+</button>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+<div class="layout">
+  <aside class="panel sidebar" id="sidebar">
+    <input class="search" id="search" type="text" placeholder="Rechercher une leçon...">
+    <div class="tabs">
+      <button class="tab-btn all active" data-filter="all">Tout</button>
+      <button class="tab-btn html" data-filter="html">HTML</button>
+      <button class="tab-btn css" data-filter="css">CSS</button>
+    </div>
+    <div class="course-list" id="courseList"></div>
+    <button class="glossary-btn" id="glossaryBtn">📖 Glossaire de A à Z</button>
+  </aside>
+
+  <main class="panel content">
+    <div id="main-fade">
+      <div class="crumb" id="crumb">HTML · Fondamentaux</div>
+      <div class="lesson-num" id="lessonNum">Leçon 01 / 55</div>
+      <div class="meta-badges" id="metaBadges"></div>
+      <h2 id="lessonTitle">Chargement...</h2>
+      <p id="lessonDesc"></p>
+      <div class="tip-box"><span class="tip-icon">💡</span><div><b>Astuce —</b> <span id="tipText"></span></div></div>
+      <div class="code-card" id="codeCard">
+        <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> exemple.html
+          <button class="copy-btn" id="copyBtn">📋 Copier</button>
+        </div>
+        <pre id="lessonCode"></pre>
+      </div>
+      <div class="quiz-box" id="quizBox">
+        <div class="quiz-head">🧠 Mini quiz</div>
+        <div class="quiz-lock-note" id="quizLockNote">🔒 Réponds correctement pour débloquer la suite</div>
+        <div class="quiz-q" id="quizQ"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-explain" id="quizExplain"></div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn btn-prev" id="prevBtn">← Précédent</button>
+        <button class="btn btn-done" id="doneBtn">Marquer comme terminé</button>
+        <button class="btn btn-next" id="nextBtn">Suivant →</button>
+      </div>
+      <div class="kbd-hints">
+        <span><kbd>←</kbd><kbd>→</kbd> naviguer</span>
+        <span><kbd>Entrée</kbd> terminé</span>
+        <span><kbd>/</kbd> rechercher</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<section class="faq-section">
+  <h2>❓ Questions fréquentes</h2>
+  <div id="faqList"></div>
+</section>
+
+<div class="modal-overlay" id="glossaryModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>📖 Glossaire de A à Z</h3>
+      <button class="modal-close" id="closeGlossary">✕</button>
+    </div>
+    <div class="modal-body" id="glossaryBody"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="statsModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>👤 Ton profil</h3>
+      <button class="modal-close" id="closeStats">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="stats-head">
+        <div class="stats-avatar" id="statsAvatar">?</div>
+        <div class="stats-name" id="statsName"></div>
+        <div class="stats-since" id="statsSince"></div>
+      </div>
+
+      <div class="donut-wrap">
+        <svg width="150" height="150" viewBox="0 0 150 150">
+          <defs>
+            <linearGradient id="donutGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0a7a3c"/>
+              <stop offset="55%" stop-color="#f2c14e"/>
+              <stop offset="100%" stop-color="#d4202c"/>
+            </linearGradient>
+          </defs>
+          <circle class="donut-bg" cx="75" cy="75" r="62"/>
+          <circle class="donut-fill" id="donutFill" cx="75" cy="75" r="62" stroke-dasharray="389.6" stroke-dashoffset="389.6"/>
+        </svg>
+        <div>
+          <div class="donut-pct" id="donutPct">0%</div>
+          <div style="font-size:12px; color:var(--tinta-suave); font-weight:700;">terminé</div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><div class="num" id="statDone">0</div><div class="lbl">Leçons faites</div></div>
+        <div class="stat-card rouge"><div class="num" id="statTime">0</div><div class="lbl">Minutes réelles</div></div>
+        <div class="stat-card"><div class="num" id="statHtml">0/55</div><div class="lbl">HTML terminé</div></div>
+        <div class="stat-card rouge"><div class="num" id="statCss">0/60</div><div class="lbl">CSS terminé</div></div>
+        <div class="stat-card"><div class="num" id="statQuizCorrect">0</div><div class="lbl">Bonnes réponses</div></div>
+        <div class="stat-card rouge"><div class="num" id="statQuizAttempted">0</div><div class="lbl">Quiz répondus</div></div>
+      </div>
+
+      <button class="switch-profile-btn" id="switchProfileBtn">🔁 Changer de profil</button>
+    </div>
+  </div>
+</div>
+
+<footer>Fait avec <b>♥</b> aux couleurs du Portugal — <span id="footerCount">55</span> leçons HTML &amp; CSS pour débutants.</footer>
+
+<div class="mini-header" id="miniHeader">
+  <span class="mh-title" id="mhTitle">Leçon</span>
+  <div class="mh-track"><div class="mh-fill" id="mhFill"></div></div>
+</div>
+
+<div class="mobile-bar">
+  <button class="btn btn-prev" id="prevBtnMobile">← Préc.</button>
+  <button class="btn btn-done" id="doneBtnMobile">✓</button>
+  <button class="btn btn-next" id="nextBtnMobile">Suiv. →</button>
+</div>
+
+<div class="toast" id="toast"><span class="tdot"></span><span id="toastText">Copié !</span></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<script>
+const lessons = [
+// ---------------- HTML (25) ----------------
+{cat:"html", title:"Qu'est-ce que HTML ?", desc:"HTML (HyperText Markup Language) est le langage qui structure le contenu d'une page web à l'aide de balises.", code:`<!DOCTYPE html>
+<html>
+  <body>
+    <p>Bonjour le monde !</p>
+  </body>
+</html>`},
+{cat:"html", title:"La structure de base d'un document", desc:"Tout document HTML commence par <!DOCTYPE html>, puis contient les balises html, head et body.", code:`<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <title>Ma page</title>
+  </head>
+  <body>
+    <h1>Titre</h1>
+  </body>
+</html>`},
+{cat:"html", title:"Balises et éléments", desc:"Une balise ouvrante et une balise fermante entourent un contenu pour former un élément HTML.", code:`<p>Ceci est un paragraphe.</p>
+<strong>Ceci est important.</strong>`},
+{cat:"html", title:"Les attributs", desc:"Les attributs ajoutent des informations à une balise, comme class, id ou src.", code:`<img src="chat.jpg" alt="Un chat" width="200">`},
+{cat:"html", title:"Les titres h1 à h6", desc:"HTML propose six niveaux de titres, de h1 (le plus important) à h6 (le moins important).", code:`<h1>Titre principal</h1>
+<h2>Sous-titre</h2>
+<h3>Petit titre</h3>`},
+{cat:"html", title:"Les paragraphes", desc:"La balise p définit un bloc de texte, appelé paragraphe.", code:`<p>Le Portugal est connu pour ses azulejos et son littoral.</p>`},
+{cat:"html", title:"Les liens", desc:"La balise a crée un lien hypertexte grâce à l'attribut href.", code:`<a href="https://exemple.com" target="_blank">Visiter le site</a>`},
+{cat:"html", title:"Les images", desc:"La balise img insère une image ; l'attribut alt décrit l'image pour l'accessibilité.", code:`<img src="lisbonne.jpg" alt="Vue de Lisbonne">`},
+{cat:"html", title:"Les listes", desc:"ul crée une liste à puces, ol une liste numérotée, et li chaque élément de la liste.", code:`<ul>
+  <li>HTML</li>
+  <li>CSS</li>
+</ul>`},
+{cat:"html", title:"Les tableaux", desc:"table, tr (ligne) et td (cellule) permettent d'organiser des données en grille.", code:`<table>
+  <tr><th>Ville</th><th>Pays</th></tr>
+  <tr><td>Porto</td><td>Portugal</td></tr>
+</table>`},
+{cat:"html", title:"Les formulaires", desc:"La balise form regroupe des champs de saisie destinés à être envoyés vers un serveur.", code:`<form action="/envoyer">
+  <input type="text" name="nom">
+  <button type="submit">Envoyer</button>
+</form>`},
+{cat:"html", title:"Les champs input", desc:"input propose plusieurs types : text, email, password, number, date, et bien d'autres.", code:`<input type="email" placeholder="votre@email.com">
+<input type="password">`},
+{cat:"html", title:"Les boutons", desc:"button crée un bouton cliquable, utile pour soumettre un formulaire ou déclencher une action.", code:`<button type="button">Cliquez-moi</button>`},
+{cat:"html", title:"div et span", desc:"div est un conteneur de bloc, span un conteneur en ligne ; ni l'un ni l'autre n'a de sens sémantique propre.", code:`<div class="carte">
+  <span>Texte en ligne</span>
+</div>`},
+{cat:"html", title:"Les commentaires", desc:"Un commentaire HTML n'est jamais affiché à l'écran et sert uniquement à documenter le code.", code:`<!-- Ceci est un commentaire -->
+<p>Texte visible</p>`},
+{cat:"html", title:"Les balises sémantiques", desc:"header, nav, main, section, article et footer donnent du sens à la structure de la page.", code:`<header>...</header>
+<nav>...</nav>
+<main>
+  <section><article>...</article></section>
+</main>
+<footer>...</footer>`},
+{cat:"html", title:"Les caractères spéciaux", desc:"Certains caractères s'écrivent avec des entités, comme &amp;amp; pour « & » ou &amp;copy; pour «©».", code:`<p>Ana &amp; Marco &copy; 2026</p>`},
+{cat:"html", title:"Les balises meta et le SEO", desc:"Les balises meta placées dans le head décrivent la page aux navigateurs et aux moteurs de recherche.", code:`<meta charset="UTF-8">
+<meta name="description" content="Cours HTML et CSS">`},
+{cat:"html", title:"Vidéo et audio", desc:"Les balises video et audio intègrent des médias directement dans la page, avec des contrôles natifs.", code:`<video src="fado.mp4" controls></video>
+<audio src="musique.mp3" controls></audio>`},
+{cat:"html", title:"La balise iframe", desc:"iframe insère une autre page web à l'intérieur de la vôtre, comme une carte ou une vidéo.", code:`<iframe src="https://exemple.com" width="300" height="200"></iframe>`},
+{cat:"html", title:"Formulaires avancés", desc:"select, textarea, checkbox et radio permettent d'enrichir considérablement les formulaires.", code:`<select>
+  <option>Portugal</option>
+  <option>France</option>
+</select>
+<textarea rows="4"></textarea>
+<input type="checkbox"> J'accepte`},
+{cat:"html", title:"Accessibilité de base", desc:"alt, label et aria-label rendent le contenu compréhensible pour tous, y compris les lecteurs d'écran.", code:`<label for="nom">Nom</label>
+<input id="nom" type="text">`},
+{cat:"html", title:"Structure d'une page complète", desc:"Une page bien construite combine sémantique, formulaires et médias de manière cohérente.", code:`<body>
+  <header><h1>Mon Site</h1></header>
+  <main><p>Contenu</p></main>
+  <footer><p>&copy; 2026</p></footer>
+</body>`},
+{cat:"html", title:"Bonnes pratiques HTML", desc:"Indentez votre code, fermez toujours vos balises et utilisez des noms de classes clairs et cohérents.", code:`<!-- Bon -->
+<p class="intro">Texte</p>
+<!-- À éviter -->
+<P>Texte</P>`},
+{cat:"html", title:"La validation HTML", desc:"Un validateur HTML vérifie que votre code respecte bien les standards du web.", code:`<!DOCTYPE html>
+<html lang="fr">
+  <head><meta charset="UTF-8"><title>Valide</title></head>
+  <body></body>
+</html>`},
+
+// ---------------- CSS (30) ----------------
+{cat:"css", title:"Qu'est-ce que CSS ?", desc:"CSS (Cascading Style Sheets) permet de mettre en forme les pages HTML : couleurs, tailles, mise en page.", code:`p {
+  color: green;
+  font-size: 18px;
+}`},
+{cat:"css", title:"Lier CSS à HTML", desc:"On relie une feuille de style externe grâce à la balise link, placée dans le head.", code:`<link rel="stylesheet" href="style.css">`},
+{cat:"css", title:"Les sélecteurs de base", desc:"On cible des éléments par balise, par classe (.classe) ou par identifiant (#id).", code:`p { color: red; }
+.carte { padding: 10px; }
+#titre { font-weight: bold; }`},
+{cat:"css", title:"Les couleurs", desc:"color change la couleur du texte, background-color celle de l'arrière-plan.", code:`.portugal {
+  color: #FFCC00;
+  background-color: #006600;
+}`},
+{cat:"css", title:"Les polices de caractères", desc:"font-family choisit la police, font-size la taille, font-weight l'épaisseur du texte.", code:`h1 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: bold;
+}`},
+{cat:"css", title:"Les marges (margin)", desc:"margin crée de l'espace à l'extérieur d'un élément, entre lui et ses voisins.", code:`.boite {
+  margin: 20px;
+  margin-top: 10px;
+}`},
+{cat:"css", title:"Le rembourrage (padding)", desc:"padding crée de l'espace à l'intérieur d'un élément, entre le contenu et sa bordure.", code:`.boite {
+  padding: 15px 20px;
+}`},
+{cat:"css", title:"Les bordures", desc:"border ajoute un contour à un élément, avec une épaisseur, un style et une couleur.", code:`.boite {
+  border: 3px solid #DA020E;
+  border-radius: 8px;
+}`},
+{cat:"css", title:"Le modèle de boîte", desc:"Chaque élément est une boîte composée du contenu, du padding, de la bordure et du margin.", code:`.boite {
+  width: 200px;
+  padding: 10px;
+  border: 2px solid black;
+  margin: 5px;
+  box-sizing: border-box;
+}`},
+{cat:"css", title:"La propriété display", desc:"display définit comment un élément s'affiche : block, inline ou inline-block.", code:`span {
+  display: inline-block;
+  width: 100px;
+}`},
+{cat:"css", title:"Le positionnement", desc:"position peut être static, relative, absolute ou fixed pour placer un élément avec précision.", code:`.badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}`},
+{cat:"css", title:"Flexbox : introduction", desc:"display: flex transforme un conteneur en ligne flexible pour aligner facilement ses enfants.", code:`.conteneur {
+  display: flex;
+  gap: 12px;
+}`},
+{cat:"css", title:"Flexbox : alignement", desc:"justify-content aligne horizontalement, align-items verticalement, à l'intérieur d'un conteneur flex.", code:`.conteneur {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}`},
+{cat:"css", title:"Grid : introduction", desc:"display: grid crée une grille à deux dimensions pour organiser précisément le contenu.", code:`.grille {
+  display: grid;
+  gap: 10px;
+}`},
+{cat:"css", title:"Grid : colonnes et lignes", desc:"grid-template-columns et grid-template-rows définissent la taille des colonnes et des lignes.", code:`.grille {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}`},
+{cat:"css", title:"Les pseudo-classes", desc:":hover, :focus et :active réagissent aux interactions de l'utilisateur avec un élément.", code:`button:hover {
+  background-color: #FFCC00;
+}`},
+{cat:"css", title:"Les pseudo-éléments", desc:"::before et ::after ajoutent du contenu généré juste avant ou après un élément.", code:`.carte::before {
+  content: "⭐";
+  margin-right: 5px;
+}`},
+{cat:"css", title:"Les transitions", desc:"transition anime en douceur le changement de valeur d'une propriété CSS.", code:`button {
+  transition: transform 0.3s ease;
+}
+button:hover {
+  transform: scale(1.1);
+}`},
+{cat:"css", title:"Les animations (@keyframes)", desc:"@keyframes définit une séquence d'animation réutilisable, appliquée avec la propriété animation.", code:`@keyframes flotter {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+.element { animation: flotter 2s infinite; }`},
+{cat:"css", title:"La propriété transform", desc:"transform déplace, tourne, redimensionne ou incline un élément sans affecter les autres.", code:`.carte {
+  transform: rotate(3deg) scale(1.05);
+}`},
+{cat:"css", title:"Les media queries", desc:"Les media queries adaptent le style selon la taille de l'écran, pour un design responsive.", code:`@media (max-width: 600px) {
+  .conteneur { flex-direction: column; }
+}`},
+{cat:"css", title:"Les variables CSS", desc:"Les variables (custom properties) stockent des valeurs réutilisables dans toute la feuille de style.", code:`:root {
+  --vert-portugal: #006600;
+  --rouge-portugal: #DA020E;
+}
+.titre { color: var(--vert-portugal); }`},
+{cat:"css", title:"Les unités CSS", desc:"px est fixe, % relatif au parent, em et rem relatifs à la police, vh et vw relatifs à l'écran.", code:`.titre {
+  font-size: 2rem;
+  width: 50%;
+  height: 100vh;
+}`},
+{cat:"css", title:"Les arrière-plans avancés", desc:"background peut afficher une image ou un dégradé (gradient) de plusieurs couleurs.", code:`.banniere {
+  background: linear-gradient(90deg, #006600, #DA020E);
+}`},
+{cat:"css", title:"Les ombres", desc:"box-shadow ajoute une ombre portée à une boîte, text-shadow fait de même pour du texte.", code:`.carte {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+h1 {
+  text-shadow: 2px 2px 4px #000;
+}`},
+{cat:"css", title:"Le z-index", desc:"z-index contrôle l'ordre d'empilement des éléments positionnés qui se superposent.", code:`.popup {
+  position: absolute;
+  z-index: 10;
+}`},
+{cat:"css", title:"L'overflow", desc:"overflow gère le contenu qui dépasse d'une boîte : visible, hidden, scroll ou auto.", code:`.boite {
+  height: 100px;
+  overflow: auto;
+}`},
+{cat:"css", title:"Opacité et rgba", desc:"opacity rend tout l'élément transparent ; rgba permet une couleur avec transparence isolée.", code:`.carte {
+  background-color: rgba(0, 102, 0, 0.5);
+}`},
+{cat:"css", title:"Bonnes pratiques CSS", desc:"Regroupez vos styles, utilisez des classes réutilisables et évitez les sélecteurs trop spécifiques.", code:`/* Bon */
+.bouton-principal { background: #DA020E; }
+/* À éviter */
+div#page .conteneur .bouton { background: #DA020E; }`},
+{cat:"css", title:"Mini-projet : carte de visite", desc:"Combinez tout ce que vous avez appris pour créer une carte de visite animée aux couleurs du Portugal.", code:`.carte {
+  background: linear-gradient(135deg, #006600, #DA020E);
+  color: #FFCC00;
+  padding: 20px;
+  border-radius: 12px;
+  transition: transform 0.3s;
+}
+.carte:hover { transform: translateY(-8px); }`},
+
+// ---------------- HTML pratique (5 nouveaux) ----------------
+{cat:"html", title:"Créer une barre de navigation", desc:"Une barre de navigation combine la balise nav et une liste horizontale de liens vers les sections du site.", code:`<nav>
+  <ul style="display:flex; gap:16px; list-style:none;">
+    <li><a href="#accueil">Accueil</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>`},
+{cat:"html", title:"Formulaire de contact complet", desc:"Un formulaire de contact combine plusieurs champs : nom, email, message, et un bouton d'envoi.", code:`<form>
+  <input type="text" placeholder="Nom" required>
+  <input type="email" placeholder="Email" required>
+  <textarea placeholder="Message"></textarea>
+  <button type="submit">Envoyer</button>
+</form>`},
+{cat:"html", title:"Structurer une page de blog", desc:"Un article de blog combine généralement article, un titre et des paragraphes pour un contenu autonome.", code:`<article>
+  <h1>Mon voyage au Portugal</h1>
+  <p>Un article sur Lisbonne...</p>
+</article>`},
+{cat:"html", title:"Ajouter un favicon et un titre d'onglet", desc:"La balise link rel=\"icon\" ajoute la petite icône affichée dans l'onglet du navigateur.", code:`<head>
+  <title>Mon Site</title>
+  <link rel="icon" href="favicon.ico">
+</head>`},
+{cat:"html", title:"Organiser ses fichiers et dossiers", desc:"On sépare généralement les fichiers en dossiers : images, css, js, pour un projet clair et facile à maintenir.", code:`mon-site/
+├── index.html
+├── css/style.css
+└── images/logo.png`},
+
+// ---------------- CSS avancé débutant (5 nouveaux) ----------------
+{cat:"css", title:"Créer une carte avec ombre et coins arrondis", desc:"Combine padding, border-radius et box-shadow pour un composant carte moderne, très utilisé sur le web.", code:`.card {
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.15);
+  background: white;
+}`},
+{cat:"css", title:"Créer un bouton animé au survol", desc:"Combine transition, transform et background pour un bouton réactif et agréable à utiliser.", code:`.btn {
+  background: #006600;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+.btn:hover { background: #DA020E; transform: scale(1.05); }`},
+{cat:"css", title:"Centrer un élément parfaitement", desc:"La combinaison display flex, justify-content et align-items centre un élément horizontalement et verticalement.", code:`.parent {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}`},
+{cat:"css", title:"Créer une grille de galerie d'images", desc:"display grid avec grid-template-columns et gap organise facilement une galerie d'images responsive.", code:`.galerie {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}`},
+{cat:"css", title:"Rendre un site responsive de A à Z", desc:"Combine unités relatives, flexbox ou grid et media queries pour un site qui s'adapte à tous les écrans.", code:`.conteneur { display: flex; flex-wrap: wrap; }
+@media (max-width: 768px) {
+  .conteneur { flex-direction: column; }
+}`},
+
+// ---------------- HTML avancé débutant (25 nouveaux) ----------------
+{cat:"html", title:"Citer un passage avec blockquote", desc:"blockquote met en valeur une citation longue, souvent avec une indentation par défaut.", code:`<blockquote>
+  Le code est comme l'humour. Quand on doit l'expliquer, c'est raté.
+</blockquote>`},
+{cat:"html", title:"Séparer des sections avec hr", desc:"hr affiche une ligne horizontale pour séparer visuellement des sections de contenu.", code:`<p>Section 1</p>
+<hr>
+<p>Section 2</p>`},
+{cat:"html", title:"Indices et exposants avec sub/sup", desc:"sub affiche du texte en indice, sup en exposant, utile pour les formules ou notes.", code:`<p>H<sub>2</sub>O et x<sup>2</sup></p>`},
+{cat:"html", title:"Expliquer une abréviation avec abbr", desc:"abbr signale une abréviation ; l'attribut title affiche sa signification au survol.", code:`<abbr title="HyperText Markup Language">HTML</abbr>`},
+{cat:"html", title:"Surligner du texte avec mark", desc:"mark surligne un passage de texte, comme avec un surligneur jaune.", code:`<p>Résultat : <mark>succès</mark></p>`},
+{cat:"html", title:"Contenu repliable avec details/summary", desc:"details crée un bloc repliable natif, summary en est le titre cliquable.", code:`<details>
+  <summary>Voir plus</summary>
+  <p>Contenu caché par défaut.</p>
+</details>`},
+{cat:"html", title:"Barre de progression native avec progress", desc:"progress affiche une barre de progression native, avec value et max.", code:`<progress value="70" max="100"></progress>`},
+{cat:"html", title:"Jauge de mesure avec meter", desc:"meter affiche une jauge de mesure (comme un niveau de batterie), différente de progress.", code:`<meter value="0.6" min="0" max="1"></meter>`},
+{cat:"html", title:"Regrouper des coordonnées avec address", desc:"address regroupe les informations de contact d'un auteur ou d'une organisation.", code:`<address>
+  Contact : contact@exemple.com
+</address>`},
+{cat:"html", title:"Citer le titre d'une œuvre avec cite", desc:"cite indique le titre d'une œuvre référencée (livre, film, article).", code:`<p><cite>Les Misérables</cite> de Victor Hugo</p>`},
+{cat:"html", title:"Afficher du code avec code/pre", desc:"code met en forme un extrait de code en ligne, pre conserve les espaces et sauts de ligne.", code:`<pre><code>function bonjour() {
+  return "salut";
+}</code></pre>`},
+{cat:"html", title:"Légender une image avec figure/figcaption", desc:"figure regroupe une image avec sa légende via figcaption, comme dans un article.", code:`<figure>
+  <img src="porto.jpg" alt="Porto">
+  <figcaption>La ville de Porto</figcaption>
+</figure>`},
+{cat:"html", title:"Dates lisibles par machine avec time", desc:"time affiche une date lisible par un humain tout en donnant une valeur exploitable via datetime.", code:`<time datetime="2026-07-09">9 juillet 2026</time>`},
+{cat:"html", title:"Images responsives avec picture/source", desc:"picture avec plusieurs source permet de servir différentes images selon la taille de l'écran.", code:`<picture>
+  <source media="(max-width: 600px)" srcset="petite.jpg">
+  <img src="grande.jpg" alt="Paysage">
+</picture>`},
+{cat:"html", title:"Regrouper un formulaire avec fieldset/legend", desc:"fieldset regroupe des champs de formulaire liés, legend en est le titre.", code:`<fieldset>
+  <legend>Coordonnées</legend>
+  <input type="text" placeholder="Nom">
+</fieldset>`},
+{cat:"html", title:"Suggestions de saisie avec datalist", desc:"datalist propose des suggestions de saisie liées à un input via l'attribut list.", code:`<input list="villes">
+<datalist id="villes">
+  <option value="Lisbonne">
+  <option value="Porto">
+</datalist>`},
+{cat:"html", title:"Télécharger un fichier avec l'attribut download", desc:"L'attribut download sur un lien force le téléchargement du fichier au lieu de l'ouvrir.", code:`<a href="document.pdf" download>Télécharger le PDF</a>`},
+{cat:"html", title:"Sécuriser un lien externe (target + rel)", desc:"target=\"_blank\" ouvre un nouvel onglet ; rel=\"noopener\" sécurise ce lien contre certaines failles.", code:`<a href="https://exemple.com" target="_blank" rel="noopener">Site externe</a>`},
+{cat:"html", title:"Déclarer la langue avec l'attribut lang", desc:"L'attribut lang sur la balise html indique la langue du document, utile pour l'accessibilité et le SEO.", code:`<html lang="fr">`},
+{cat:"html", title:"Stocker des données avec data-*", desc:"Les attributs data-* stockent des données personnalisées récupérables ensuite en JavaScript.", code:`<div data-user-id="42" data-role="admin"></div>`},
+{cat:"html", title:"Éditer du texte avec contenteditable", desc:"contenteditable=\"true\" rend un élément directement modifiable dans le navigateur.", code:`<div contenteditable="true">Modifie-moi !</div>`},
+{cat:"html", title:"Ordonner la navigation avec tabindex", desc:"tabindex contrôle l'ordre de navigation au clavier avec la touche Tab.", code:`<input tabindex="1">
+<input tabindex="2">`},
+{cat:"html", title:"Champs disabled et readonly", desc:"disabled désactive complètement un champ, readonly le rend visible mais non modifiable.", code:`<input type="text" value="Fixe" readonly>
+<input type="text" disabled>`},
+{cat:"html", title:"Valider une saisie avec pattern", desc:"pattern valide la saisie d'un champ avec une expression régulière.", code:`<input type="text" pattern="[0-9]{5}" placeholder="Code postal">`},
+{cat:"html", title:"Bornes numériques avec min/max/step", desc:"Sur un input number, min, max et step définissent les bornes et l'incrément autorisés.", code:`<input type="number" min="0" max="10" step="2">`},
+
+// ---------------- CSS avancé débutant (25 nouveaux) ----------------
+{cat:"css", title:"Italique et soulignement (font-style, text-decoration)", desc:"font-style met en italique, text-decoration ajoute ou retire un soulignement.", code:`em { font-style: italic; }
+a { text-decoration: none; }`},
+{cat:"css", title:"Changer la casse avec text-transform", desc:"text-transform change la casse du texte affiché sans modifier le HTML original.", code:`h2 { text-transform: uppercase; }`},
+{cat:"css", title:"Espacement des lettres et des lignes", desc:"letter-spacing règle l'espace entre les lettres, line-height la hauteur de ligne du texte.", code:`h1 { letter-spacing: 2px; line-height: 1.4; }`},
+{cat:"css", title:"Aligner du texte (text-align, vertical-align)", desc:"text-align aligne le texte horizontalement, vertical-align concerne l'alignement vertical en ligne.", code:`p { text-align: center; }`},
+{cat:"css", title:"Tronquer un texte avec ellipsis", desc:"white-space: nowrap empêche le retour à la ligne, text-overflow: ellipsis ajoute des points de suspension.", code:`p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}`},
+{cat:"css", title:"Personnaliser les listes avec list-style", desc:"list-style personnalise ou retire les puces d'une liste.", code:`ul { list-style: none; }
+li { list-style-type: square; }`},
+{cat:"css", title:"Changer le curseur avec cursor", desc:"cursor change l'apparence du curseur de la souris au survol d'un élément.", code:`button { cursor: pointer; }
+.desactive { cursor: not-allowed; }`},
+{cat:"css", title:"Empêcher la sélection avec user-select", desc:"user-select contrôle si un texte peut être sélectionné par l'utilisateur.", code:`.no-select { user-select: none; }`},
+{cat:"css", title:"visibility vs display", desc:"display: none retire l'élément du flux, visibility: hidden le cache mais garde sa place.", code:`.cache1 { display: none; }
+.cache2 { visibility: hidden; }`},
+{cat:"css", title:"Cadrer une image avec object-fit", desc:"object-fit contrôle comment une image ou vidéo remplit son conteneur, comme cover ou contain.", code:`img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+}`},
+{cat:"css", title:"Garder un ratio avec aspect-ratio", desc:"aspect-ratio impose un ratio largeur/hauteur constant, utile pour les vidéos ou miniatures.", code:`.video {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}`},
+{cat:"css", title:"Effets visuels avec filter", desc:"filter applique des effets visuels comme le flou (blur) ou le niveau de gris (grayscale).", code:`img { filter: grayscale(100%); }
+.flou { filter: blur(4px); }`},
+{cat:"css", title:"Découper une forme avec clip-path", desc:"clip-path découpe un élément selon une forme géométrique personnalisée.", code:`.badge {
+  clip-path: circle(50%);
+}`},
+{cat:"css", title:"Cibler par position avec :nth-child()", desc:":nth-child(n) cible des éléments selon leur position parmi leurs frères et sœurs.", code:`li:nth-child(2) { color: red; }
+tr:nth-child(even) { background: #eee; }`},
+{cat:"css", title:"Premier et dernier enfant", desc:":first-child cible le premier enfant d'un parent, :last-child le dernier.", code:`li:first-child { font-weight: bold; }
+li:last-child { border-bottom: none; }`},
+{cat:"css", title:"Exclure un sélecteur avec :not()", desc:":not() exclut un sélecteur donné du reste de la sélection.", code:`p:not(.intro) { color: gray; }`},
+{cat:"css", title:"Sélecteurs d'attributs", desc:"Les sélecteurs d'attributs ciblent des éléments selon la valeur d'un de leurs attributs.", code:`input[type="email"] { border-color: blue; }`},
+{cat:"css", title:"Combinateurs > + ~", desc:"> cible un enfant direct, + le frère immédiatement suivant, ~ tous les frères suivants.", code:`div > p { color: green; }
+h2 + p { font-weight: bold; }`},
+{cat:"css", title:"Comprendre la spécificité CSS", desc:"La spécificité détermine quelle règle CSS l'emporte en cas de conflit : identifiant > classe > balise.", code:`#titre { color: red; }
+.titre { color: blue; }
+p { color: green; }`},
+{cat:"css", title:"Comprendre l'héritage en CSS", desc:"Certaines propriétés CSS comme color ou font-family se transmettent naturellement aux éléments enfants.", code:`body { font-family: Arial; color: #333; }
+/* Tous les enfants héritent de ce style */`},
+{cat:"css", title:"Calculer dynamiquement avec calc()", desc:"calc() permet de mélanger différentes unités dans un calcul, comme des pourcentages et des pixels.", code:`.sidebar {
+  width: calc(100% - 250px);
+}`},
+{cat:"css", title:"Tailles fluides avec clamp()", desc:"clamp(min, idéal, max) crée une valeur fluide qui reste toujours entre deux bornes.", code:`h1 {
+  font-size: clamp(24px, 5vw, 48px);
+}`},
+{cat:"css", title:"Nommer des zones avec grid-template-areas", desc:"grid-template-areas nomme des zones de la grille pour une mise en page très lisible.", code:`.page {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "sidebar main";
+}
+.header { grid-area: header; }`},
+{cat:"css", title:"flex-grow, flex-shrink et flex-basis", desc:"flex-grow définit la capacité à grandir, flex-shrink à rétrécir, flex-basis la taille de départ.", code:`.item {
+  flex-grow: 1;
+  flex-shrink: 0;
+  flex-basis: 200px;
+}`},
+{cat:"css", title:"Élément collant avec position sticky", desc:"position: sticky colle un élément en haut de l'écran une fois atteint au scroll, puis le libère.", code:`.menu {
+  position: sticky;
+  top: 0;
+}`}
+];
+
+// ---- Beginner extras: a tip + a mini quiz for every lesson, matched by order ----
+const extras = [
+// HTML (25)
+{tip:"Le HTML seul ne fait pas de mise en forme : c'est le rôle de CSS.", quiz:{q:"Que signifie l'acronyme HTML ?", options:["HyperText Markup Language","High Tech Modern Language","Home Tool Markup Language"], correct:0, explain:"HTML veut dire HyperText Markup Language, le langage de structuration du web."}},
+{tip:"Le titre affiché dans l'onglet du navigateur vient de la balise title, placée dans head.", quiz:{q:"Où place-t-on le contenu visible de la page ?", options:["Dans head","Dans body","Dans title"], correct:1, explain:"Tout ce qui est visible à l'écran se trouve dans la balise body."}},
+{tip:"Une balise oubliée non fermée peut casser l'affichage de toute la page.", quiz:{q:"Comment appelle-t-on une balise combinée à son contenu ?", options:["Un attribut","Un élément","Un sélecteur"], correct:1, explain:"Balise ouvrante + contenu + balise fermante forment un élément HTML."}},
+{tip:"Un attribut s'écrit toujours dans la balise ouvrante, sous la forme nom=\"valeur\".", quiz:{q:"Où écrit-on un attribut comme src ou class ?", options:["Dans la balise fermante","Dans la balise ouvrante","Entre les deux balises"], correct:1, explain:"Les attributs se placent dans la balise ouvrante, jamais dans la fermante."}},
+{tip:"N'utilise qu'un seul h1 par page : c'est le titre principal, important pour le référencement.", quiz:{q:"Quel est le titre le plus important ?", options:["h6","h1","h3"], correct:1, explain:"h1 est le niveau de titre le plus important, h6 le moins important."}},
+{tip:"Le navigateur ajoute automatiquement un espace avant et après chaque paragraphe.", quiz:{q:"Quelle balise crée un paragraphe ?", options:["par","p","text"], correct:1, explain:"La balise p sert à créer un paragraphe de texte."}},
+{tip:"target=\"_blank\" ouvre le lien dans un nouvel onglet, pratique pour les liens externes.", quiz:{q:"Quel attribut définit la destination d'un lien ?", options:["href","src","link"], correct:0, explain:"L'attribut href indique l'adresse vers laquelle le lien pointe."}},
+{tip:"L'attribut alt est essentiel pour l'accessibilité et s'affiche si l'image ne charge pas.", quiz:{q:"Quel attribut décrit une image pour les lecteurs d'écran ?", options:["alt","desc","title"], correct:0, explain:"L'attribut alt fournit une description textuelle de l'image."}},
+{tip:"Utilise ol seulement quand l'ordre des éléments compte, sinon préfère ul.", quiz:{q:"Quelle balise crée une liste numérotée ?", options:["ul","ol","li"], correct:1, explain:"ol crée une liste ordonnée (numérotée), ul une liste à puces."}},
+{tip:"N'utilise des tableaux que pour des données tabulaires, jamais pour la mise en page.", quiz:{q:"Quelle balise définit une cellule de tableau ?", options:["tr","td","table"], correct:1, explain:"td définit une cellule (table data), tr définit une ligne."}},
+{tip:"L'attribut action indique où seront envoyées les données du formulaire.", quiz:{q:"Quelle balise regroupe les champs d'un formulaire ?", options:["input","form","field"], correct:1, explain:"form est le conteneur qui regroupe tous les champs du formulaire."}},
+{tip:"type=\"email\" vérifie automatiquement que le format de l'adresse est valide.", quiz:{q:"Quel type d'input masque le texte saisi ?", options:["text","password","hidden"], correct:1, explain:"type=\"password\" masque les caractères saisis par l'utilisateur."}},
+{tip:"Utilise type=\"submit\" pour un bouton qui envoie un formulaire.", quiz:{q:"Quel type de bouton envoie un formulaire ?", options:["submit","reset","button"], correct:0, explain:"type=\"submit\" envoie les données du formulaire."}},
+{tip:"div coupe la ligne (bloc), span reste sur la même ligne (en ligne).", quiz:{q:"Quel élément reste en ligne avec le texte ?", options:["div","span","section"], correct:1, explain:"span est un élément en ligne, contrairement à div qui est un bloc."}},
+{tip:"Les commentaires aident à se souvenir pourquoi on a écrit un bout de code.", quiz:{q:"Comment commence un commentaire HTML ?", options:["//","<!--","/*"], correct:1, explain:"Un commentaire HTML commence par <!-- et se termine par -->."}},
+{tip:"Les balises sémantiques améliorent l'accessibilité et le référencement naturel.", quiz:{q:"Quelle balise représente le pied de page ?", options:["footer","end","bottom"], correct:0, explain:"footer représente le pied de page d'un document ou d'une section."}},
+{tip:"On utilise des entités quand un caractère a un sens spécial en HTML, comme < ou &.", quiz:{q:"Quelle entité affiche le symbole copyright ?", options:["&copy;","&lt;copy&gt;","&copy"], correct:0, explain:"L'entité &copy; affiche le symbole du copyright ©."}},
+{tip:"La balise meta charset=\"UTF-8\" évite l'affichage de caractères bizarres.", quiz:{q:"Où place-t-on les balises meta ?", options:["Dans body","Dans head","Dans footer"], correct:1, explain:"Les balises meta se placent dans le head du document."}},
+{tip:"L'attribut controls affiche les boutons play/pause pour l'utilisateur.", quiz:{q:"Quel attribut affiche les commandes de lecture ?", options:["controls","play","media"], correct:0, explain:"L'attribut controls ajoute les boutons de lecture natifs du navigateur."}},
+{tip:"Une iframe peut ralentir le chargement de la page : à utiliser avec modération.", quiz:{q:"À quoi sert une iframe ?", options:["Créer un formulaire","Insérer une autre page web","Ajouter une image"], correct:1, explain:"iframe intègre une page web externe à l'intérieur de la vôtre."}},
+{tip:"textarea permet plusieurs lignes de texte, contrairement à input type=\"text\".", quiz:{q:"Quel élément propose une liste déroulante ?", options:["select","checkbox","textarea"], correct:0, explain:"select crée un menu déroulant avec des options."}},
+{tip:"Chaque input devrait avoir un label associé pour être compris par les lecteurs d'écran.", quiz:{q:"Quel attribut relie un label à un input ?", options:["for / id","name / id","class / for"], correct:0, explain:"L'attribut for du label doit correspondre à l'id de l'input."}},
+{tip:"Pense toujours header, main, footer pour une structure de page claire.", quiz:{q:"Quelle balise contient le contenu principal unique de la page ?", options:["main","div","section"], correct:0, explain:"main représente le contenu principal et unique de la page."}},
+{tip:"Écris toujours tes balises et attributs en minuscules, c'est la convention actuelle.", quiz:{q:"Que faut-il toujours faire avec ses balises ?", options:["Les laisser ouvertes","Les fermer correctement","Les écrire en majuscules"], correct:1, explain:"Fermer correctement chaque balise évite des bugs d'affichage."}},
+{tip:"Le W3C propose un validateur gratuit en ligne pour vérifier ton code HTML.", quiz:{q:"À quoi sert un validateur HTML ?", options:["Compresser le code","Vérifier le respect des standards","Ajouter des animations"], correct:1, explain:"Un validateur vérifie que le code respecte les standards du web."}},
+// CSS (30)
+{tip:"CSS signifie Cascading Style Sheets : les styles peuvent se surcharger en cascade.", quiz:{q:"CSS sert principalement à...", options:["Structurer le contenu","Styliser l'apparence","Envoyer des formulaires"], correct:1, explain:"CSS s'occupe de l'apparence : couleurs, tailles, mise en page."}},
+{tip:"Sépare toujours le style (CSS) du contenu (HTML) dans deux fichiers différents.", quiz:{q:"Quelle balise relie un fichier CSS externe ?", options:["style","link","script"], correct:1, explain:"La balise link rel=\"stylesheet\" relie une feuille de style externe."}},
+{tip:"Une classe commence par un point, un identifiant par un dièse (#).", quiz:{q:"Comment cible-t-on une classe en CSS ?", options:["#classe",".classe","*classe"], correct:1, explain:"On cible une classe avec un point devant son nom, ex : .carte."}},
+{tip:"Tu peux écrire les couleurs par nom, en hexadécimal ou en rgb().", quiz:{q:"Quelle propriété change la couleur de l'arrière-plan ?", options:["color","background-color","border-color"], correct:1, explain:"background-color change la couleur d'arrière-plan d'un élément."}},
+{tip:"Prévois toujours une police de secours, comme sans-serif, si la première ne charge pas.", quiz:{q:"Quelle propriété choisit la police utilisée ?", options:["font-style","font-family","font-size"], correct:1, explain:"font-family définit la ou les polices à utiliser."}},
+{tip:"margin: auto centre horizontalement un bloc de largeur définie.", quiz:{q:"margin agit sur l'espace...", options:["à l'intérieur de la boîte","à l'extérieur de la boîte","du texte uniquement"], correct:1, explain:"margin crée de l'espace à l'extérieur de la boîte, entre les éléments."}},
+{tip:"Trop de padding peut faire déborder ton élément sans box-sizing: border-box.", quiz:{q:"padding agit sur l'espace...", options:["à l'intérieur de la boîte","à l'extérieur de la boîte","entre les lignes de texte seulement"], correct:0, explain:"padding crée de l'espace entre le contenu et la bordure, à l'intérieur."}},
+{tip:"border-radius arrondit les angles, utile pour des boutons ou cartes modernes.", quiz:{q:"Quelle propriété arrondit les coins d'une boîte ?", options:["border-style","border-radius","border-width"], correct:1, explain:"border-radius permet d'arrondir les angles d'un élément."}},
+{tip:"box-sizing: border-box inclut le padding et la bordure dans la largeur totale.", quiz:{q:"Que comprend le modèle de boîte ?", options:["Seulement le contenu","Contenu, padding, bordure, margin","Seulement la couleur"], correct:1, explain:"Le box model inclut contenu, padding, bordure et margin."}},
+{tip:"Un élément en display: none disparaît complètement, contrairement à visibility: hidden.", quiz:{q:"Quelle valeur reste en ligne tout en acceptant une largeur et une hauteur ?", options:["inline","block","inline-block"], correct:2, explain:"inline-block reste sur la ligne mais accepte width et height."}},
+{tip:"position: relative sert souvent de repère pour un enfant en position: absolute.", quiz:{q:"Quelle valeur fixe un élément à l'écran même en scrollant ?", options:["relative","fixed","static"], correct:1, explain:"position: fixed fixe l'élément par rapport à la fenêtre du navigateur."}},
+{tip:"display: flex s'applique sur le conteneur parent, pas sur les enfants directement.", quiz:{q:"Quelle propriété active flexbox ?", options:["display: flex","position: flex","flex: true"], correct:0, explain:"display: flex transforme un élément en conteneur flexible."}},
+{tip:"justify-content gère l'axe principal, align-items gère l'axe secondaire.", quiz:{q:"Quelle propriété centre horizontalement dans un flex row ?", options:["align-items","justify-content","text-align"], correct:1, explain:"justify-content: center centre les éléments sur l'axe principal."}},
+{tip:"Grid est idéal pour des mises en page à deux dimensions (lignes ET colonnes).", quiz:{q:"Quelle propriété active la grille CSS ?", options:["display: grid","display: table","grid: on"], correct:0, explain:"display: grid crée un conteneur en grille."}},
+{tip:"L'unité fr répartit l'espace disponible proportionnellement entre les colonnes.", quiz:{q:"Que fait grid-template-columns: 1fr 1fr ?", options:["Crée une seule colonne","Crée deux colonnes égales","Supprime les colonnes"], correct:1, explain:"1fr 1fr crée deux colonnes de largeur égale."}},
+{tip:"hover ne fonctionne pas de la même façon sur mobile car il n'y a pas de survol de souris.", quiz:{q:"Quelle pseudo-classe s'active au survol ?", options:["focus","hover","active"], correct:1, explain:"hover s'applique quand la souris survole l'élément."}},
+{tip:"Le contenu de before et after doit toujours avoir une propriété content, même vide.", quiz:{q:"Quel pseudo-élément ajoute du contenu après un élément ?", options:["after","before","post"], correct:0, explain:"after insère du contenu généré juste après l'élément."}},
+{tip:"Précise toujours la propriété et la durée, ex : transition: color 0.3s ease.", quiz:{q:"Que fait la propriété transition ?", options:["Change la couleur définitivement","Anime un changement de propriété","Cache un élément"], correct:1, explain:"transition anime en douceur le passage d'une valeur à une autre."}},
+{tip:"infinite fait boucler l'animation indéfiniment, sinon elle ne joue qu'une fois.", quiz:{q:"Quelle règle définit les étapes d'une animation ?", options:["@media","@keyframes","@font-face"], correct:1, explain:"@keyframes définit les étapes successives d'une animation."}},
+{tip:"transform ne modifie pas l'espace occupé par l'élément, contrairement à width/height.", quiz:{q:"Quelle fonction transform fait pivoter un élément ?", options:["scale()","rotate()","translate()"], correct:1, explain:"rotate() fait pivoter un élément d'un certain angle."}},
+{tip:"Commence par un design mobile, puis élargis avec des media queries (mobile first).", quiz:{q:"À quoi servent les media queries ?", options:["Ajouter des images","Adapter le style selon l'écran","Créer des animations"], correct:1, explain:"Les media queries adaptent le CSS selon la taille de l'écran."}},
+{tip:"Les variables CSS se déclarent souvent dans :root pour être accessibles partout.", quiz:{q:"Comment utilise-t-on une variable CSS ?", options:["var(--nom)","$nom","@nom"], correct:0, explain:"On appelle une variable CSS avec la fonction var(--nom)."}},
+{tip:"rem est relatif à la taille de police de la racine (html), plus prévisible que em.", quiz:{q:"Quelle unité est relative à la hauteur de la fenêtre ?", options:["px","vh","rem"], correct:1, explain:"vh est relatif à la hauteur de la fenêtre (viewport height)."}},
+{tip:"linear-gradient peut remplacer une image pour des dégradés légers et modifiables.", quiz:{q:"Quelle fonction crée un dégradé de couleurs ?", options:["gradient()","linear-gradient()","fade()"], correct:1, explain:"linear-gradient() crée un dégradé de couleurs en ligne droite."}},
+{tip:"Une valeur inset dans box-shadow crée une ombre intérieure.", quiz:{q:"Quelle propriété ajoute une ombre à une boîte ?", options:["text-shadow","box-shadow","drop-shadow"], correct:1, explain:"box-shadow ajoute une ombre portée à un élément."}},
+{tip:"z-index ne fonctionne que sur les éléments positionnés (relative, absolute, fixed...).", quiz:{q:"z-index contrôle...", options:["La couleur des éléments","L'ordre d'empilement","La taille du texte"], correct:1, explain:"z-index détermine quel élément apparaît devant les autres."}},
+{tip:"overflow: hidden masque souvent un débordement indésirable.", quiz:{q:"Quelle valeur overflow ajoute une barre de défilement seulement si besoin ?", options:["hidden","auto","visible"], correct:1, explain:"overflow: auto affiche une barre de défilement seulement si nécessaire."}},
+{tip:"rgba(0,0,0,0.5) rend seulement la couleur transparente, pas tout l'élément.", quiz:{q:"Quelle différence entre opacity et rgba ?", options:["Aucune différence","opacity affecte tout l'élément, rgba juste la couleur","rgba n'existe pas en CSS"], correct:1, explain:"opacity rend tout transparent (texte inclus), rgba ne touche que la couleur choisie."}},
+{tip:"Évite les sélecteurs trop imbriqués : ils sont difficiles à maintenir.", quiz:{q:"Que faut-il éviter en CSS ?", options:["Les classes réutilisables","Les sélecteurs trop spécifiques","Les commentaires"], correct:1, explain:"Des sélecteurs trop spécifiques rendent le code difficile à maintenir."}},
+{tip:"Combine flexbox, ombres et transitions pour un rendu professionnel et animé.", quiz:{q:"Quelle propriété donne un effet de survol fluide sur la carte ?", options:["transition","display","overflow"], correct:0, explain:"transition permet une animation fluide au survol de la carte."}},
+// HTML pratique (5 nouveaux)
+{tip:"Utilise toujours nav pour les menus principaux, c'est plus accessible qu'un simple div.", quiz:{q:"Quelle balise sémantique convient pour un menu de navigation ?", options:["nav","menu","list"], correct:0, explain:"nav est la balise sémantique dédiée aux menus de navigation."}},
+{tip:"L'attribut required empêche l'envoi du formulaire si le champ est vide.", quiz:{q:"Quel attribut rend un champ de formulaire obligatoire ?", options:["required","mandatory","must"], correct:0, explain:"required empêche la soumission du formulaire si le champ est vide."}},
+{tip:"Chaque contenu indépendant (post de blog, actualité) mérite sa propre balise article.", quiz:{q:"Quelle balise convient pour un article de blog indépendant ?", options:["article","div","section"], correct:0, explain:"article représente un contenu autonome et réutilisable, comme un post de blog."}},
+{tip:"Un favicon personnalisé rend ton site plus professionnel, même sur un petit projet.", quiz:{q:"Quel attribut rel ajoute l'icône d'onglet ?", options:["rel=\"icon\"","rel=\"favicon\"","rel=\"logo\""], correct:0, explain:"rel=\"icon\" indique au navigateur d'utiliser ce fichier comme favicon."}},
+{tip:"Un projet bien organisé est plus facile à faire évoluer, même seul.", quiz:{q:"Où range-t-on généralement les images d'un projet ?", options:["Dans un dossier images séparé","Dans le fichier HTML directement","Nulle part, ce n'est pas nécessaire"], correct:0, explain:"Ranger les images dans un dossier dédié garde le projet organisé."}},
+// CSS avancé débutant (5 nouveaux)
+{tip:"Les cartes sont partout sur le web moderne : réseaux sociaux, boutiques, portfolios.", quiz:{q:"Quelles propriétés donnent l'effet carte classique ?", options:["display et float","border-radius et box-shadow","color et font-size"], correct:1, explain:"border-radius arrondit les coins, box-shadow ajoute la profondeur."}},
+{tip:"Un léger scale() au survol donne une sensation de réactivité sans être exagéré.", quiz:{q:"Quelle propriété fait légèrement grossir un bouton au survol ?", options:["transform: scale()","font-size","width"], correct:0, explain:"transform: scale() agrandit l'élément sans changer sa mise en page."}},
+{tip:"C'est la méthode la plus fiable pour centrer n'importe quel contenu, texte ou image.", quiz:{q:"Quelle combinaison centre un élément horizontalement ET verticalement ?", options:["margin: auto seul","justify-content + align-items en flex","text-align: center seul"], correct:1, explain:"justify-content et align-items en display:flex centrent sur les deux axes."}},
+{tip:"repeat(3, 1fr) évite de répéter 1fr trois fois manuellement.", quiz:{q:"Que fait grid-template-columns: repeat(3, 1fr) ?", options:["Crée 3 colonnes égales","Répète l'image 3 fois","Crée 3 lignes"], correct:0, explain:"repeat(3, 1fr) crée 3 colonnes de largeur égale, en plus court."}},
+{tip:"Teste toujours ton site en réduisant la fenêtre du navigateur, pas seulement sur ton écran.", quiz:{q:"Quel est le principe clé d'un design responsive ?", options:["Une seule taille pour tous les écrans","S'adapter à la taille de l'écran","Toujours utiliser des pixels fixes"], correct:1, explain:"Le responsive design adapte la mise en page à chaque taille d'écran."}},
+// HTML avancé débutant (25 nouveaux)
+{tip:"Ajoute un attribut cite sur blockquote pour indiquer la source de la citation.", quiz:{q:"Quelle balise met en valeur une citation longue ?", options:["quote","blockquote","cite"], correct:1, explain:"blockquote est la balise dédiée aux citations longues."}},
+{tip:"hr est une balise auto-fermante, elle n'a pas de balise de fermeture.", quiz:{q:"Quelle balise crée une ligne de séparation horizontale ?", options:["hr","line","separator"], correct:0, explain:"hr (horizontal rule) trace une ligne de séparation."}},
+{tip:"Pratique pour les formules chimiques ou mathématiques.", quiz:{q:"Quelle balise affiche du texte en exposant ?", options:["sup","sub","top"], correct:0, explain:"sup affiche le texte en exposant, sub en indice."}},
+{tip:"Très utile pour l'accessibilité et pour expliquer les acronymes.", quiz:{q:"Quel attribut donne la signification d'une abréviation ?", options:["title","alt","desc"], correct:0, explain:"L'attribut title affiche une info-bulle avec la signification complète."}},
+{tip:"Utilise mark avec parcimonie, uniquement pour ce qui doit vraiment ressortir.", quiz:{q:"Quelle balise surligne du texte ?", options:["mark","highlight","strong"], correct:0, explain:"mark surligne visuellement un passage de texte."}},
+{tip:"Pratique pour une FAQ sans écrire de JavaScript.", quiz:{q:"Quelle balise crée un contenu repliable sans JavaScript ?", options:["details","hide","collapse"], correct:0, explain:"details/summary crée un widget repliable natif au navigateur."}},
+{tip:"Contrairement à une div stylée, progress est accessible nativement.", quiz:{q:"Quel attribut définit la valeur actuelle d'une barre progress ?", options:["value","current","now"], correct:0, explain:"L'attribut value indique la progression actuelle."}},
+{tip:"Utilise meter pour une mesure, progress pour un chargement de tâche.", quiz:{q:"Quelle différence entre meter et progress ?", options:["Aucune, ce sont les mêmes","meter mesure une valeur, progress une progression de tâche","meter est plus récent donc préférable"], correct:1, explain:"meter représente une mesure statique, progress une tâche en cours."}},
+{tip:"Le texte à l'intérieur d'address s'affiche en italique par défaut.", quiz:{q:"Quelle balise regroupe des informations de contact ?", options:["address","contact","info"], correct:0, explain:"address est la balise sémantique pour les coordonnées de contact."}},
+{tip:"cite s'affiche en italique par défaut, comme pour citer un titre.", quiz:{q:"À quoi sert la balise cite ?", options:["Citer le titre d'une œuvre","Citer une personne","Ajouter un lien"], correct:0, explain:"cite indique le titre d'une œuvre citée, pas une citation de texte."}},
+{tip:"Combine toujours pre et code pour afficher un bloc de code correctement formaté.", quiz:{q:"Quelle balise conserve les espaces et sauts de ligne ?", options:["code","pre","span"], correct:1, explain:"pre (preformatted) conserve la mise en forme exacte du texte."}},
+{tip:"figure peut aussi contenir des graphiques, vidéos ou extraits de code.", quiz:{q:"Quelle balise contient la légende d'une image ?", options:["figcaption","caption","legend"], correct:0, explain:"figcaption est la légende associée à un élément figure."}},
+{tip:"L'attribut datetime aide les moteurs de recherche à comprendre la date exacte.", quiz:{q:"Quel attribut rend une date lisible par une machine ?", options:["datetime","value","data-date"], correct:0, explain:"datetime fournit une date au format standard, lisible par les machines."}},
+{tip:"Pratique pour économiser de la bande passante sur mobile.", quiz:{q:"À quoi sert la balise picture ?", options:["Afficher plusieurs images selon l'écran","Créer une galerie","Ajouter une légende"], correct:0, explain:"picture permet de choisir la meilleure image selon la taille d'écran."}},
+{tip:"Utile pour de longs formulaires découpés en sections claires.", quiz:{q:"Quelle balise donne un titre à un fieldset ?", options:["legend","title","caption"], correct:0, explain:"legend affiche le titre d'un groupe fieldset."}},
+{tip:"Contrairement à select, l'utilisateur peut aussi taper sa propre valeur.", quiz:{q:"Quel attribut relie un input à une datalist ?", options:["list","data","for"], correct:0, explain:"L'attribut list de l'input pointe vers l'id de la datalist."}},
+{tip:"Tu peux donner un nom personnalisé avec download=\"nom-du-fichier.pdf\".", quiz:{q:"Quel attribut force le téléchargement d'un fichier lié ?", options:["download","save","file"], correct:0, explain:"L'attribut download déclenche le téléchargement plutôt que la navigation."}},
+{tip:"Ajoute toujours rel=\"noopener\" avec target=\"_blank\" pour un lien externe.", quiz:{q:"Quel attribut sécurise un lien ouvert avec target=\"_blank\" ?", options:["rel=\"noopener\"","secure","safe=\"true\""], correct:0, explain:"rel=\"noopener\" empêche la page ouverte d'accéder à la page d'origine."}},
+{tip:"Chaque page doit déclarer sa langue principale dans la balise html.", quiz:{q:"Où déclare-t-on la langue principale d'une page ?", options:["Dans body","Dans la balise html","Dans title"], correct:1, explain:"L'attribut lang se place sur la balise html du document."}},
+{tip:"Utilise data-* plutôt que des attributs inventés non standards.", quiz:{q:"Comment nomme-t-on un attribut personnalisé valide en HTML ?", options:["custom-id","data-id","my-id"], correct:1, explain:"Les attributs personnalisés doivent commencer par data-."}},
+{tip:"Pratique pour des mini-éditeurs de texte sans bibliothèque externe.", quiz:{q:"Quel attribut rend un élément modifiable directement ?", options:["editable","contenteditable","writable"], correct:1, explain:"contenteditable=\"true\" permet l'édition directe du contenu."}},
+{tip:"Utilise tabindex=\"-1\" pour retirer un élément de la navigation au clavier.", quiz:{q:"Quel attribut contrôle l'ordre de tabulation au clavier ?", options:["tabindex","order","tabstop"], correct:0, explain:"tabindex définit l'ordre de parcours au clavier."}},
+{tip:"Un champ disabled n'est pas envoyé avec le formulaire, contrairement à readonly.", quiz:{q:"Quelle différence entre disabled et readonly ?", options:["Aucune différence","disabled n'envoie pas la valeur, readonly si","Ils font exactement l'inverse"], correct:1, explain:"Un champ readonly garde sa valeur envoyée, un champ disabled non."}},
+{tip:"pattern fonctionne avec certains types d'input comme text, tel ou email.", quiz:{q:"Que fait l'attribut pattern sur un input ?", options:["Change la couleur","Valide le format avec une regex","Ajoute un placeholder"], correct:1, explain:"pattern impose un format de saisie via une expression régulière."}},
+{tip:"Combine-les avec type=\"range\" pour un curseur numérique borné.", quiz:{q:"Quel attribut définit l'incrément d'un input number ?", options:["step","increment","interval"], correct:0, explain:"step définit de combien la valeur augmente ou diminue à chaque clic."}},
+// CSS avancé débutant (25 nouveaux)
+{tip:"text-decoration: none est souvent utilisé pour retirer le soulignement des liens.", quiz:{q:"Quelle propriété retire le soulignement d'un lien ?", options:["text-decoration: none","font-style: none","underline: none"], correct:0, explain:"text-decoration: none supprime le soulignement."}},
+{tip:"Pratique pour des titres en majuscules sans retaper le texte en HTML.", quiz:{q:"Quelle valeur met un texte en majuscules via CSS ?", options:["uppercase","capitalize","upper"], correct:0, explain:"text-transform: uppercase affiche le texte en majuscules."}},
+{tip:"Une line-height entre 1.4 et 1.6 améliore la lisibilité des paragraphes.", quiz:{q:"Quelle propriété règle la hauteur d'une ligne de texte ?", options:["line-height","text-height","spacing"], correct:0, explain:"line-height contrôle l'espace vertical occupé par chaque ligne."}},
+{tip:"Pour centrer verticalement un bloc entier, préfère flexbox à vertical-align.", quiz:{q:"Quelle propriété centre du texte horizontalement ?", options:["text-align: center","align: center","text-center"], correct:0, explain:"text-align: center centre le texte horizontalement dans son conteneur."}},
+{tip:"Ces trois propriétés combinées créent un texte tronqué proprement avec des points de suspension.", quiz:{q:"Quelle propriété ajoute des points de suspension à un texte tronqué ?", options:["text-overflow: ellipsis","text-truncate","overflow: dots"], correct:0, explain:"text-overflow: ellipsis affiche des points de suspension sur le texte coupé."}},
+{tip:"list-style: none est souvent utilisé pour transformer une liste en menu de navigation.", quiz:{q:"Quelle propriété retire les puces d'une liste ?", options:["list-style: none","bullet: none","list: hidden"], correct:0, explain:"list-style: none retire les puces ou numéros d'une liste."}},
+{tip:"cursor: pointer indique clairement qu'un élément est cliquable.", quiz:{q:"Quelle valeur cursor indique qu'un élément est cliquable ?", options:["pointer","hand","click"], correct:0, explain:"cursor: pointer affiche la main cliquable classique du web."}},
+{tip:"Utile pour éviter la sélection accidentelle de boutons ou d'icônes.", quiz:{q:"Quelle propriété empêche la sélection de texte ?", options:["user-select: none","selectable: false","select: none"], correct:0, explain:"user-select: none empêche l'utilisateur de sélectionner le texte."}},
+{tip:"Utilise visibility: hidden si tu veux garder l'espace réservé à l'élément.", quiz:{q:"Quelle différence entre display: none et visibility: hidden ?", options:["Aucune","display: none retire l'espace, visibility: hidden le garde","visibility: hidden est plus rapide"], correct:1, explain:"visibility: hidden cache l'élément mais conserve son emplacement dans la page."}},
+{tip:"object-fit: cover évite les images déformées dans un conteneur de taille fixe.", quiz:{q:"Quelle valeur object-fit remplit le conteneur sans déformer l'image ?", options:["cover","fill","stretch"], correct:0, explain:"object-fit: cover recadre l'image pour remplir l'espace sans la déformer."}},
+{tip:"Plus besoin de hacks en padding-top pour garder un ratio 16:9 responsive.", quiz:{q:"Quelle propriété impose un ratio largeur/hauteur ?", options:["aspect-ratio","ratio","proportion"], correct:0, explain:"aspect-ratio définit un rapport constant entre largeur et hauteur."}},
+{tip:"Combine plusieurs filtres en les séparant par un espace, comme blur(2px) grayscale(50%).", quiz:{q:"Quelle propriété applique un effet de flou à une image ?", options:["filter: blur()","blur: true","effect: blur"], correct:0, explain:"filter: blur() applique un flou visuel à l'élément."}},
+{tip:"Des générateurs en ligne aident à créer des formes clip-path complexes.", quiz:{q:"Quelle propriété découpe un élément selon une forme ?", options:["clip-path","shape","mask"], correct:0, explain:"clip-path définit une zone visible selon une forme géométrique."}},
+{tip:"nth-child(even) et nth-child(odd) sont parfaits pour un tableau zébré.", quiz:{q:"Quelle pseudo-classe cible un élément selon sa position ?", options:[":nth-child()",":position()",":index()"], correct:0, explain:":nth-child() sélectionne un élément selon son rang parmi ses frères."}},
+{tip:"Pratique pour retirer une bordure seulement sur le dernier élément d'une liste.", quiz:{q:"Quelle pseudo-classe cible le dernier enfant d'un parent ?", options:[":last-child",":final",":end-child"], correct:0, explain:":last-child cible le dernier élément enfant d'un conteneur."}},
+{tip:":not() évite d'ajouter une classe supplémentaire juste pour exclure un cas.", quiz:{q:"Que fait la pseudo-classe :not() ?", options:["Elle exclut un élément de la sélection","Elle inverse les couleurs","Elle cache l'élément"], correct:0, explain:":not() sélectionne tout sauf ce qui correspond à son argument."}},
+{tip:"Très utile pour styliser différents types d'input sans ajouter de classes.", quiz:{q:"Quel sélecteur cible tous les input de type email ?", options:["input[type=\"email\"]","input.email","input:email"], correct:0, explain:"Le sélecteur d'attribut [type=\"email\"] cible cette valeur précise."}},
+{tip:"Le combinateur > est plus précis qu'un simple espace (descendant).", quiz:{q:"Quel combinateur cible uniquement l'enfant direct ?", options:[">","+","~"], correct:0, explain:"> cible uniquement les enfants directs, pas tous les descendants."}},
+{tip:"Évite d'empiler trop de sélecteurs, ça complique la spécificité inutilement.", quiz:{q:"Quel sélecteur a la plus forte spécificité ?", options:["Un identifiant (#id)","Une classe (.classe)","Une balise (p)"], correct:0, explain:"Les identifiants ont une spécificité plus forte que les classes et les balises."}},
+{tip:"Les propriétés de mise en page comme margin ou display ne s'héritent généralement pas.", quiz:{q:"Quelles propriétés s'héritent généralement en CSS ?", options:["margin et padding","color et font-family","border et width"], correct:1, explain:"color et font-family sont des propriétés héritées par défaut."}},
+{tip:"Utile pour une largeur qui s'adapte tout en laissant de la place à un élément fixe.", quiz:{q:"À quoi sert la fonction calc() ?", options:["Faire des calculs avec différentes unités","Changer les couleurs","Créer des animations"], correct:0, explain:"calc() permet de combiner des unités différentes dans un seul calcul."}},
+{tip:"clamp() remplace souvent plusieurs media queries pour une taille de texte responsive.", quiz:{q:"Que fait clamp(24px, 5vw, 48px) ?", options:["Une taille fixe de 5vw","Une taille fluide entre 24px et 48px","Rien, ce n'est pas valide"], correct:1, explain:"clamp() garde la valeur entre un minimum et un maximum tout en restant fluide."}},
+{tip:"Cette syntaxe rend le CSS de mise en page presque aussi lisible qu'un schéma.", quiz:{q:"Quelle propriété nomme les zones d'une grille ?", options:["grid-template-areas","grid-names","grid-zones"], correct:0, explain:"grid-template-areas permet de dessiner la mise en page avec des noms de zones."}},
+{tip:"flex: 1 est un raccourci courant pour flex-grow:1; flex-shrink:1; flex-basis:0.", quiz:{q:"Quelle propriété définit la taille de départ d'un élément flex ?", options:["flex-basis","flex-start","flex-size"], correct:0, explain:"flex-basis définit la taille initiale avant répartition de l'espace."}},
+{tip:"sticky a besoin d'une valeur comme top pour savoir où se coller.", quiz:{q:"Quelle valeur position colle un élément au scroll ?", options:["sticky","fixed","stuck"], correct:0, explain:"position: sticky combine le comportement de relative et fixed selon le scroll."}}
+];
+extras.forEach((e,i)=>{ if(lessons[i]) Object.assign(lessons[i], e); });
+
+lessons.unshift({
+  cat:"intro",
+  title:"Avant de commencer",
+  desc:"Pour coder, il te faut seulement un navigateur (Chrome, Firefox...) et un éditeur de code gratuit comme Visual Studio Code, disponible sur tous les systèmes.",
+  code:`mon-site/
+├── index.html
+└── style.css`,
+  tip:"Crée un dossier par projet, avec un fichier index.html et un fichier style.css à l'intérieur.",
+  quiz:{q:"Quel logiciel gratuit est recommandé pour écrire du code ?", options:["Un traitement de texte comme Word","Visual Studio Code","Une messagerie"], correct:1, explain:"VS Code est un éditeur de code gratuit, léger et très utilisé, avec plein d'extensions utiles."}
+});
+
+const glossary = [
+  {l:"A", term:"Attribut", def:"Information ajoutée à une balise HTML, comme class ou src."},
+  {l:"B", term:"Balise", def:"Mot-clé entre chevrons (< >) qui définit un élément HTML."},
+  {l:"C", term:"Classe", def:"Sélecteur CSS réutilisable sur plusieurs éléments, précédé d'un point."},
+  {l:"D", term:"Display", def:"Propriété CSS qui définit comment un élément s'affiche (block, flex...)."},
+  {l:"E", term:"Élément", def:"Balise ouvrante, contenu et balise fermante réunis."},
+  {l:"F", term:"Flexbox", def:"Système CSS pour aligner des éléments sur une ligne ou une colonne."},
+  {l:"G", term:"Grid", def:"Système CSS pour organiser le contenu en grille à deux dimensions."},
+  {l:"H", term:"HTML", def:"Langage qui structure le contenu d'une page web."},
+  {l:"I", term:"Identifiant (ID)", def:"Sélecteur unique précédé d'un dièse (#), utilisé une seule fois par page."},
+  {l:"J", term:"JavaScript", def:"Langage de programmation qui rend une page web interactive."},
+  {l:"K", term:"Keyframes", def:"Règle CSS qui définit les étapes d'une animation."},
+  {l:"L", term:"Lien", def:"Élément a qui permet de naviguer vers une autre page."},
+  {l:"M", term:"Media query", def:"Règle CSS qui adapte le style selon la taille de l'écran."},
+  {l:"N", term:"Navigateur", def:"Logiciel (Chrome, Firefox...) qui affiche les pages web."},
+  {l:"O", term:"Overflow", def:"Propriété qui gère le contenu qui dépasse d'une boîte."},
+  {l:"P", term:"Padding", def:"Espace intérieur entre le contenu et la bordure d'un élément."},
+  {l:"Q", term:"querySelector", def:"Méthode JavaScript qui sélectionne un élément HTML."},
+  {l:"R", term:"Responsive", def:"Design qui s'adapte à toutes les tailles d'écran."},
+  {l:"S", term:"Sélecteur", def:"Ce qui cible un ou plusieurs éléments à styliser en CSS."},
+  {l:"T", term:"Transition", def:"Animation en douceur du changement d'une propriété CSS."},
+  {l:"U", term:"Unité", def:"Mesure comme px, %, em, rem ou vh utilisée en CSS."},
+  {l:"V", term:"Variable CSS", def:"Valeur réutilisable définie avec --nom et appelée avec var()."},
+  {l:"W", term:"Web", def:"Réseau mondial de pages reliées entre elles par des liens hypertextes."},
+  {l:"X", term:"XHTML", def:"Version plus stricte de HTML, où chaque balise doit être fermée."},
+  {l:"Y", term:"Axe Y", def:"Axe vertical utilisé par exemple dans translateY()."},
+  {l:"Z", term:"Z-index", def:"Propriété qui définit l'ordre d'empilement des éléments superposés."}
+];
+
+const faq = [
+  {q:"Ai-je besoin de savoir programmer avant de commencer ?", a:"Non, ce parcours part de zéro. Il suffit de savoir utiliser un ordinateur et d'être curieux."},
+  {q:"Quel logiciel dois-je installer ?", a:"Un éditeur de code gratuit comme Visual Studio Code, et un navigateur pour voir le résultat."},
+  {q:"Dois-je apprendre HTML avant CSS ?", a:"Oui, HTML structure le contenu ; CSS vient ensuite pour le styliser. Le parcours suit cet ordre."},
+  {q:"Combien de temps faut-il pour tout terminer ?", a:"Environ 3 à 5 heures réparties sur plusieurs jours, à ton propre rythme."},
+  {q:"Que faire après ces leçons ?", a:"Continuer avec JavaScript pour rendre tes pages interactives, puis explorer des frameworks comme React."},
+  {q:"Puis-je pratiquer directement dans le navigateur ?", a:"Oui : colle le code d'un exemple dans un fichier .html et ouvre-le avec ton navigateur."}
+];
+
+let current = 0;
+let quizLocked = false;
+let celebrated = false;
+let filter = "all";
+let done = new Set();
+
+const listEl = document.getElementById("courseList");
+const searchEl = document.getElementById("search");
+
+// hero title word-by-word reveal
+const heroWords = `${lessons.length} leçons pour bâtir le web, couleurs du Portugal mêlées.`.split(" ");
+const loginLessonCountEl = document.getElementById("loginLessonCount");
+if(loginLessonCountEl) loginLessonCountEl.textContent = lessons.length;
+const heroTitleEl = document.getElementById("heroTitle");
+heroTitleEl.innerHTML = heroWords.map((w,i)=>{
+  const isAccent = w.includes("Portugal") || w.includes("mêlées.") || w.includes("couleurs");
+  return `<span class="word ${isAccent?'accent':''}" style="animation-delay:${i*0.06}s">${w}</span>`;
+}).join(" ");
+
+// floating sparkles in header
+const headerEl = document.getElementById("siteHeader");
+for(let i=0;i<18;i++){
+  const s = document.createElement("div");
+  s.className = "sparkle";
+  const size = 2 + Math.random()*3;
+  s.style.width = size+"px"; s.style.height = size+"px";
+  s.style.left = Math.random()*100+"%";
+  s.style.top = Math.random()*80+"%";
+  s.style.animationDelay = (Math.random()*3)+"s";
+  s.style.animationDuration = (2.4+Math.random()*2)+"s";
+  headerEl.appendChild(s);
+}
+
+function renderList(){
+  const q = searchEl.value.trim().toLowerCase();
+  listEl.innerHTML = "";
+  let shown = 0;
+  lessons.forEach((l, i)=>{
+    if(filter !== "all" && l.cat !== filter) return;
+    if(q && !l.title.toLowerCase().includes(q)) return;
+    const item = document.createElement("div");
+    item.className = "course-item" + (i===current ? " active" : "") + (done.has(i) ? " done" : "");
+    item.style.animationDelay = (shown*0.025)+"s";
+    shown++;
+    item.innerHTML = `<span class="badge ${l.cat}">${l.cat==="html"?"H":l.cat==="css"?"C":"★"}</span>
+      <span>${String(i+1).padStart(2,"0")}. ${l.title}</span>
+      <span class="tick">✓</span>`;
+    item.onclick = ()=>{ guardNavigate(()=>{ current = i; render(); }); };
+    listEl.appendChild(item);
+  });
+}
+
+function updateProgress(){
+  const pct = Math.round((done.size / lessons.length) * 100);
+  document.getElementById("progressFill").style.width = pct + "%";
+  document.getElementById("progressPct").textContent = pct + "%";
+  document.getElementById("pillText").textContent = `${done.size} / ${lessons.length} leçons terminées`;
+  const fab = document.getElementById("fabCount");
+  if(fab) fab.textContent = lessons.length - done.size;
+  const mhFill = document.getElementById("mhFill");
+  if(mhFill) mhFill.style.width = pct + "%";
+  const footerCount = document.getElementById("footerCount");
+  if(footerCount) footerCount.textContent = lessons.length - 1; // excludes the intro lesson
+  const factLessons = document.getElementById("factLessons");
+  if(factLessons) factLessons.textContent = lessons.length - 1;
+
+  if(pct === 100 && !celebrated){
+    celebrated = true;
+    showToast("🏆 Bravo, tu as terminé tout le parcours !");
+    const pill = document.getElementById("profilePill");
+    if(pill){ const r = pill.getBoundingClientRect(); burstConfetti(r.left + r.width/2, r.top + r.height/2); }
+  }
+}
+
+function render(){
+  const l = lessons[current];
+  const wrap = document.getElementById("main-fade");
+  wrap.style.animation = "none";
+  void wrap.offsetWidth;
+  wrap.style.animation = "";
+
+  document.getElementById("crumb").textContent = (l.cat==="html" ? "HTML" : l.cat==="css" ? "CSS" : "PRISE EN MAIN") + " · Cours débutant";
+  document.getElementById("crumb").className = "crumb " + l.cat;
+  document.getElementById("lessonNum").textContent = `Leçon ${String(current+1).padStart(2,"0")} / ${lessons.length}`;
+  document.getElementById("lessonTitle").textContent = l.title;
+  document.getElementById("lessonDesc").textContent = l.desc;
+  document.getElementById("lessonCode").textContent = l.code;
+
+  const cc = document.getElementById("codeCard");
+  cc.style.animation = "none"; void cc.offsetWidth; cc.style.animation = "";
+
+  document.getElementById("prevBtn").disabled = current === 0;
+  document.getElementById("nextBtn").disabled = current === lessons.length - 1;
+  document.getElementById("prevBtnMobile").disabled = current === 0;
+  document.getElementById("nextBtnMobile").disabled = current === lessons.length - 1;
+
+  const doneBtn = document.getElementById("doneBtn");
+  doneBtn.textContent = done.has(current) ? "✓ Terminé" : "Marquer comme terminé";
+  document.getElementById("doneBtnMobile").textContent = done.has(current) ? "✓✓" : "✓";
+
+  document.getElementById("mhTitle").textContent = `${String(current+1).padStart(2,"0")}. ${l.title}`;
+
+  // meta badges: difficulty + estimated time
+  const idx = current;
+  const level = idx===0 ? "Découverte" : idx <= 55 ? "Facile" : "Moyen";
+  const levelClass = level === "Moyen" ? "moyen" : "";
+  const lines = l.code.split("\n").length;
+  const time = Math.max(2, Math.min(6, Math.round(lines/3)+2));
+  document.getElementById("metaBadges").innerHTML =
+    `<span class="meta-badge level ${levelClass}">${level==="Moyen"?"🟠":"🟢"} ${level}</span>
+     <span class="meta-badge time">⏱ ~${time} min</span>`;
+
+  // tip
+  document.getElementById("tipText").textContent = l.tip || "";
+
+  // quiz reset
+  renderQuiz(l);
+
+  renderList();
+  updateProgress();
+  saveProgress();
+}
+
+function renderQuiz(l){
+  if(!l.quiz) { document.getElementById("quizBox").style.display = "none"; quizLocked = false; return; }
+  document.getElementById("quizBox").style.display = "block";
+  document.getElementById("quizQ").textContent = l.quiz.q;
+  const optsEl = document.getElementById("quizOptions");
+  const explainEl = document.getElementById("quizExplain");
+  const lockNote = document.getElementById("quizLockNote");
+  explainEl.classList.remove("show");
+  explainEl.textContent = "";
+  optsEl.innerHTML = "";
+
+  const alreadyCorrect = quizCorrect.has(current);
+  quizLocked = !alreadyCorrect;
+  lockNote.style.display = quizLocked ? "flex" : "none";
+
+  l.quiz.options.forEach((opt, i)=>{
+    const b = document.createElement("button");
+    b.className = "quiz-opt";
+    b.textContent = opt;
+
+    if(alreadyCorrect && i === l.quiz.correct){
+      b.classList.add("correct");
+      b.disabled = true;
+    }
+
+    b.onclick = ()=>{
+      if(b.disabled) return;
+      quizAttempted.add(current);
+      if(i === l.quiz.correct){
+        // correct answer: unlock, disable everything, celebrate
+        optsEl.querySelectorAll(".quiz-opt").forEach(btn=>btn.disabled = true);
+        b.classList.add("correct");
+        quizCorrect.add(current);
+        quizLocked = false;
+        lockNote.style.display = "none";
+        explainEl.textContent = "💡 " + l.quiz.explain;
+        requestAnimationFrame(()=>explainEl.classList.add("show"));
+        showToast("✅ Bonne réponse, tu peux continuer !");
+      } else {
+        // wrong answer: only lock that option, let them retry, keep navigation locked
+        b.classList.add("wrong");
+        b.disabled = true;
+        explainEl.textContent = "❌ Ce n'est pas ça — réessaie une autre réponse.";
+        requestAnimationFrame(()=>explainEl.classList.add("show"));
+        shakeQuizBox();
+        showToast("❌ Corrige ta réponse avant de continuer.");
+      }
+      saveProgress();
+    };
+    optsEl.appendChild(b);
+  });
+}
+
+function shakeQuizBox(){
+  const box = document.getElementById("quizBox");
+  box.classList.remove("shake");
+  void box.offsetWidth;
+  box.classList.add("shake");
+}
+
+function guardNavigate(action){
+  if(quizLocked){
+    shakeQuizBox();
+    showToast("🔒 Corrige tes erreurs avant de continuer !");
+    document.getElementById("quizBox").scrollIntoView({ behavior:"smooth", block:"center" });
+    return;
+  }
+  action();
+}
+
+function burstConfetti(x, y){
+  const colors = ["#0a7a3c","#d4202c","#f2c14e","#14b866","#ff6b57","#ffe08a"];
+  for(let i=0;i<26;i++){
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = x+"px"; c.style.top = y+"px";
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    const angle = Math.random()*Math.PI*2;
+    const dist = 80 + Math.random()*160;
+    const dx = Math.cos(angle)*dist;
+    const dy = Math.sin(angle)*dist - 60;
+    const rot = (Math.random()*720-360);
+    c.animate([
+      { transform:`translate(0,0) rotate(0deg)`, opacity:1 },
+      { transform:`translate(${dx}px, ${dy+260}px) rotate(${rot}deg)`, opacity:0 }
+    ], { duration: 1100+Math.random()*500, easing:"cubic-bezier(.2,.7,.3,1)" });
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 1700);
+  }
+}
+
+document.getElementById("prevBtn").onclick = ()=>{ guardNavigate(()=>{ if(current>0){ current--; render(); } }); };
+document.getElementById("nextBtn").onclick = ()=>{ guardNavigate(()=>{ if(current<lessons.length-1){ current++; render(); } }); };
+document.getElementById("prevBtnMobile").onclick = ()=>{ guardNavigate(()=>{ if(current>0){ current--; render(); } }); };
+document.getElementById("nextBtnMobile").onclick = ()=>{ guardNavigate(()=>{ if(current<lessons.length-1){ current++; render(); } }); };
+
+function showToast(msg){
+  const t = document.getElementById("toast");
+  document.getElementById("toastText").textContent = msg;
+  t.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=>t.classList.remove("show"), 2000);
+}
+
+function toggleDone(x, y){
+  if(done.has(current)) { done.delete(current); }
+  else { done.add(current); if(x!==undefined) burstConfetti(x,y); showToast("Leçon marquée comme terminée !"); }
+  render();
+}
+document.getElementById("doneBtn").onclick = (e)=>{ const r = e.target.getBoundingClientRect(); toggleDone(r.left+r.width/2, r.top); };
+document.getElementById("doneBtnMobile").onclick = (e)=>{ const r = e.target.getBoundingClientRect(); toggleDone(r.left+r.width/2, r.top); };
+
+document.getElementById("copyBtn").onclick = ()=>{
+  const code = lessons[current].code;
+  navigator.clipboard.writeText(code).then(()=>{
+    const btn = document.getElementById("copyBtn");
+    btn.textContent = "✓ Copié";
+    btn.classList.add("copied");
+    showToast("Code copié dans le presse-papiers !");
+    setTimeout(()=>{ btn.textContent = "📋 Copier"; btn.classList.remove("copied"); }, 1600);
+  }).catch(()=>{ showToast("Impossible de copier le code."); });
+};
+
+searchEl.oninput = renderList;
+
+document.querySelectorAll(".tab-btn").forEach(btn=>{
+  btn.onclick = ()=>{
+    document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    filter = btn.dataset.filter;
+    renderList();
+  };
+});
+
+// ---- Mobile drawer behaviour ----
+const sidebarEl = document.getElementById("sidebar");
+const menuFab = document.getElementById("menuFab");
+const overlay = document.getElementById("drawerOverlay");
+
+function openDrawer(){
+  sidebarEl.classList.add("open");
+  overlay.classList.add("show");
+  menuFab.classList.add("open");
+}
+function closeDrawer(){
+  sidebarEl.classList.remove("open");
+  overlay.classList.remove("show");
+  menuFab.classList.remove("open");
+}
+menuFab.onclick = ()=>{
+  sidebarEl.classList.contains("open") ? closeDrawer() : openDrawer();
+};
+overlay.onclick = closeDrawer;
+
+// close the drawer automatically after picking a lesson on mobile
+const originalRenderList = renderList;
+renderList = function(){
+  originalRenderList();
+  document.querySelectorAll(".course-item").forEach(item=>{
+    item.addEventListener("click", ()=>{ if(window.innerWidth <= 900) closeDrawer(); });
+  });
+};
+
+// ---- Swipe left/right on content to go next/previous (touch devices) ----
+const contentPanel = document.querySelector(".content");
+let touchStartX = 0, touchStartY = 0;
+contentPanel.addEventListener("touchstart", (e)=>{
+  touchStartX = e.changedTouches[0].clientX;
+  touchStartY = e.changedTouches[0].clientY;
+}, {passive:true});
+contentPanel.addEventListener("touchend", (e)=>{
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)*1.5){
+    if(dx < 0 && current < lessons.length-1){ guardNavigate(()=>{ current++; render(); }); }
+    else if(dx > 0 && current > 0){ guardNavigate(()=>{ current--; render(); }); }
+  }
+}, {passive:true});
+
+// gentle tilt effect on code card
+const codeCard = document.getElementById("codeCard");
+codeCard.addEventListener("mousemove", (e)=>{
+  const r = codeCard.getBoundingClientRect();
+  const px = (e.clientX - r.left)/r.width - 0.5;
+  const py = (e.clientY - r.top)/r.height - 0.5;
+  codeCard.style.transform = `perspective(800px) rotateX(${py*-4}deg) rotateY(${px*4}deg)`;
+});
+codeCard.addEventListener("mouseleave", ()=>{ codeCard.style.transform = "perspective(800px) rotateX(0) rotateY(0)"; });
+
+// ---- Sticky mini header on scroll ----
+const miniHeader = document.getElementById("miniHeader");
+let lastScroll = 0;
+window.addEventListener("scroll", ()=>{
+  const y = window.scrollY;
+  if(y > 260){ miniHeader.classList.add("show"); } else { miniHeader.classList.remove("show"); }
+  lastScroll = y;
+}, {passive:true});
+
+// ---- Desktop ambient cursor glow ----
+const glow = document.getElementById("cursorGlow");
+window.addEventListener("mousemove", (e)=>{
+  glow.style.opacity = "1";
+  glow.style.left = e.clientX + "px";
+  glow.style.top = e.clientY + "px";
+});
+document.addEventListener("mouseleave", ()=>{ glow.style.opacity = "0"; });
+
+// ---- Keyboard shortcuts (desktop) ----
+document.addEventListener("keydown", (e)=>{
+  if(e.target === searchEl) {
+    if(e.key === "Escape") searchEl.blur();
+    return;
+  }
+  if(e.key === "ArrowRight" && current < lessons.length-1){ guardNavigate(()=>{ current++; render(); }); }
+  else if(e.key === "ArrowLeft" && current > 0){ guardNavigate(()=>{ current--; render(); }); }
+  else if(e.key === "Enter"){ toggleDone(); }
+  else if(e.key === "/"){ e.preventDefault(); searchEl.focus(); }
+});
+
+// ---- Glossary modal ----
+const glossaryModal = document.getElementById("glossaryModal");
+const glossaryBody = document.getElementById("glossaryBody");
+glossaryBody.innerHTML = glossary.map((g,i)=>`
+  <div class="glossary-item" style="animation-delay:${i*0.02}s">
+    <div class="glossary-letter">${g.l}</div>
+    <div><div class="glossary-term">${g.term}</div><div class="glossary-def">${g.def}</div></div>
+  </div>`).join("");
+document.getElementById("glossaryBtn").onclick = ()=>glossaryModal.classList.add("show");
+document.getElementById("closeGlossary").onclick = ()=>glossaryModal.classList.remove("show");
+glossaryModal.addEventListener("click", (e)=>{ if(e.target === glossaryModal) glossaryModal.classList.remove("show"); });
+
+// ---- FAQ accordion ----
+const faqList = document.getElementById("faqList");
+faqList.innerHTML = faq.map((f,i)=>`
+  <div class="faq-item reveal" id="faq-${i}" style="transition-delay:${i*0.06}s">
+    <button class="faq-q">${f.q}<span class="chev">⌄</span></button>
+    <div class="faq-a"><p>${f.a}</p></div>
+  </div>`).join("");
+faqList.querySelectorAll(".faq-item").forEach(item=>{
+  item.querySelector(".faq-q").onclick = ()=>item.classList.toggle("open");
+});
+
+// ---- Scroll-reveal animation ----
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){ entry.target.classList.add("visible"); revealObserver.unobserve(entry.target); }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
+
+// ---- Profile / login (progress saved via window.storage) ----
+let profileName = null;
+let profileCreatedAt = null;
+let storageAvailable = true;
+let quizCorrect = new Set();
+let quizAttempted = new Set();
+let realMinutes = 0;
+let timeTrackerInterval = null;
+
+function keyFor(name){ return "progress-" + name.toLowerCase(); }
+
+async function listProfiles(){
+  try{
+    const res = await window.storage.list("progress-", false);
+    return (res && res.keys) ? res.keys.map(k => k.replace("progress-","")) : [];
+  }catch(e){ return []; }
+}
+
+async function loadProgress(name){
+  try{
+    const res = await window.storage.get(keyFor(name), false);
+    if(res && res.value){
+      const data = JSON.parse(res.value);
+      done = new Set(data.done || []);
+      current = Math.min(data.current || 0, lessons.length - 1);
+      profileCreatedAt = data.createdAt || Date.now();
+      quizCorrect = new Set(data.quizCorrect || []);
+      quizAttempted = new Set(data.quizAttempted || []);
+      realMinutes = data.realMinutes || 0;
+    } else {
+      done = new Set(); current = 0; profileCreatedAt = Date.now();
+      quizCorrect = new Set(); quizAttempted = new Set(); realMinutes = 0;
+    }
+  }catch(e){
+    done = new Set(); current = 0; profileCreatedAt = Date.now();
+    quizCorrect = new Set(); quizAttempted = new Set(); realMinutes = 0;
+  }
+  celebrated = done.size >= lessons.length; // avoid re-firing confetti immediately for someone already at 100%
+}
+
+async function saveProgress(){
+  if(!profileName || !storageAvailable) return;
+  try{
+    await window.storage.set(keyFor(profileName), JSON.stringify({
+      done:[...done], current, createdAt: profileCreatedAt || Date.now(),
+      quizCorrect:[...quizCorrect], quizAttempted:[...quizAttempted], realMinutes
+    }), false);
+  }catch(e){
+    storageAvailable = false;
+    showToast("Sauvegarde impossible sur cet appareil.");
+  }
+}
+
+// ---- Real time-on-site tracker: +1 minute for every active minute spent logged in ----
+function startTimeTracker(){
+  if(timeTrackerInterval) clearInterval(timeTrackerInterval);
+  timeTrackerInterval = setInterval(()=>{
+    if(document.visibilityState === "visible" && profileName){
+      realMinutes++;
+      saveProgress();
+      if(document.getElementById("statsModal").classList.contains("show")) openStatsModal();
+    }
+  }, 60000);
+}
+function stopTimeTracker(){
+  if(timeTrackerInterval){ clearInterval(timeTrackerInterval); timeTrackerInterval = null; }
+}
+
+function showProfilePill(name){
+  const pill = document.getElementById("profilePill");
+  document.getElementById("profileAvatar").textContent = name.charAt(0).toUpperCase();
+  document.getElementById("profileNameLabel").textContent = name;
+  pill.style.display = "flex";
+}
+
+async function populateProfileChips(){
+  const chipsEl = document.getElementById("profileChips");
+  chipsEl.innerHTML = "";
+  const names = await listProfiles();
+  names.forEach(n=>{
+    const chip = document.createElement("button");
+    chip.className = "profile-chip";
+    chip.type = "button";
+    chip.textContent = "👤 " + n;
+    chip.onclick = ()=> loginAs(n);
+    chipsEl.appendChild(chip);
+  });
+}
+
+function computeStats(){
+  let htmlDone = 0, cssDone = 0;
+  done.forEach(i=>{
+    const l = lessons[i];
+    if(!l) return;
+    if(l.cat === "html") htmlDone++;
+    if(l.cat === "css") cssDone++;
+  });
+  const htmlTotal = lessons.filter(l=>l.cat==="html").length;
+  const cssTotal = lessons.filter(l=>l.cat==="css").length;
+  const pct = Math.round((done.size / lessons.length) * 100);
+  return { htmlDone, htmlTotal, cssDone, cssTotal, pct };
+}
+
+const statsModal = document.getElementById("statsModal");
+
+function openStatsModal(){
+  if(!profileName) return;
+  const s = computeStats();
+  document.getElementById("statsAvatar").textContent = profileName.charAt(0).toUpperCase();
+  document.getElementById("statsName").textContent = profileName;
+  const since = profileCreatedAt ? new Date(profileCreatedAt).toLocaleDateString("fr-FR", { day:"numeric", month:"long", year:"numeric" }) : "";
+  document.getElementById("statsSince").textContent = since ? `Membre depuis le ${since}` : "";
+  document.getElementById("statDone").textContent = `${done.size}/${lessons.length}`;
+  document.getElementById("statTime").textContent = realMinutes;
+  document.getElementById("statHtml").textContent = `${s.htmlDone}/${s.htmlTotal}`;
+  document.getElementById("statCss").textContent = `${s.cssDone}/${s.cssTotal}`;
+  document.getElementById("statQuizCorrect").textContent = quizCorrect.size;
+  document.getElementById("statQuizAttempted").textContent = quizAttempted.size;
+  document.getElementById("donutPct").textContent = s.pct + "%";
+
+  const circumference = 389.6;
+  const fill = document.getElementById("donutFill");
+  fill.style.strokeDashoffset = circumference; // reset for a redraw animation
+  requestAnimationFrame(()=>{
+    const offset = circumference - (circumference * s.pct / 100);
+    fill.style.strokeDashoffset = offset;
+  });
+
+  statsModal.classList.add("show");
+}
+document.getElementById("closeStats").onclick = ()=> statsModal.classList.remove("show");
+statsModal.addEventListener("click", (e)=>{ if(e.target === statsModal) statsModal.classList.remove("show"); });
+document.getElementById("switchProfileBtn").onclick = ()=>{
+  stopTimeTracker();
+  statsModal.classList.remove("show");
+  document.getElementById("loginScreen").classList.remove("hidden");
+  document.getElementById("loginInput").value = "";
+  populateProfileChips();
+};
+
+async function loginAs(name){
+  name = name.trim();
+  if(!name) return;
+  const btn = document.getElementById("loginBtn");
+  btn.disabled = true;
+  btn.textContent = "Chargement...";
+  await loadProgress(name);
+  profileName = name;
+  document.getElementById("loginScreen").classList.add("hidden");
+  showProfilePill(name);
+  render();
+  await saveProgress();
+  startTimeTracker();
+  btn.disabled = false;
+  btn.textContent = "Commencer / Continuer →";
+  showToast(`Bienvenue, ${name} !`);
+}
+
+document.getElementById("loginBtn").onclick = ()=> loginAs(document.getElementById("loginInput").value);
+document.getElementById("loginInput").addEventListener("keydown", (e)=>{
+  if(e.key === "Enter") loginAs(document.getElementById("loginInput").value);
+});
+document.getElementById("profilePill").onclick = openStatsModal;
+
+// ---- Login screen sparkles ----
+const loginSparklesEl = document.getElementById("loginSparkles");
+for(let i=0;i<16;i++){
+  const s = document.createElement("div");
+  s.className = "login-sparkle";
+  const size = 2 + Math.random()*3;
+  s.style.width = size+"px"; s.style.height = size+"px";
+  s.style.left = Math.random()*100+"%";
+  s.style.top = Math.random()*100+"%";
+  s.style.animationDelay = (Math.random()*3)+"s";
+  s.style.animationDuration = (2.4+Math.random()*2.2)+"s";
+  loginSparklesEl.appendChild(s);
+}
+
+populateProfileChips();
+document.getElementById("loginInput").focus();
+</script>
+</body>
+</html>
